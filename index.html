@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2027 寒假環半島｜花蓮・高雄・嘉義・阿里山 9日行</title>
+  <title>2027 寒假環半島｜花蓮・嘉義・阿里山 9日行</title>
   <style>
     :root {
       --bg-paper: #faf6f0;
@@ -355,7 +355,7 @@
 <header>
   <div class="washi-tape"></div>
   <h1>🚂 2027 寒假環半島 9日手冊</h1>
-  <div class="subtitle">台北 ➔ 花蓮 ➔ 高雄 ➔ 嘉義 ➔ 阿里山 ➔ 台北</div>
+  <div class="subtitle">台北 ➔ 花蓮 ➔ 嘉義 ➔ 阿里山 ➔ 台北</div>
   <div class="countdown-box" id="countdownText">⏳ 計算出發倒數中...</div>
 </header>
 
@@ -363,7 +363,7 @@
   <!-- 分頁 1：可隨時編輯的每日行程與 Google 路線 -->
   <section id="tab-itinerary" class="tab-section active">
     <div class="sticky-note">
-      <strong>✏️ 動態編輯與 Google 路線：</strong>可隨時新增、修改或上下移動景點；兩站之間會自動產生 <strong>「Google 查路線」</strong> 按鈕，查完車程可直接點擊藍色標籤更新時間！
+      <strong>📌 最新住宿總覽：</strong>1/21～22 花蓮（2晚）➔ 1/23～25 嘉義（3晚，含 1/24～26 雲嘉友會）➔ 1/26～27 嘉義自由行（2晚）➔ 1/28 阿里山（1晚）➔ 1/29 回台北。
     </div>
 
     <div class="day-pills" id="dayPills"></div>
@@ -386,6 +386,25 @@
         <span>⏰ 雙鐵與好行搶票鬧鐘（點按鈕切換狀態）</span>
       </div>
       <div id="ticketList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🔀 1/23（六）花蓮 ➔ 嘉義 兩種轉乘比較</span>
+        <span class="badge badge-orange">無直達車</span>
+      </div>
+      <p style="font-size:0.86rem; margin:0 0 8px;">
+        <strong>⬇️ 路線 1：往南繞（經新左營轉台鐵｜最省錢推薦）</strong><br>
+        • <b>花蓮 ➔ 新左營</b>：台鐵新自強 3000（約 4 hr，大學生 494～564 元）<br>
+        • <b>新左營 ➔ 台鐵嘉義站</b>：台鐵自強／區間快（約 1 hr 15 m，115～130 元）<br>
+        • <b>總計</b>：約 <b>5 小時 40 分</b>｜<b>610 ～ 694 元</b>（直達嘉義市區火車站）
+      </p>
+      <p style="font-size:0.86rem; margin:0;">
+        <strong>⬆️ 路線 2：往北繞（經南港／台北轉高鐵｜最快速）</strong><br>
+        • <b>花蓮 ➔ 南港／台北</b>：台鐵新自強 3000（約 2 hr 10 m，大學生 220～308 元）<br>
+        • <b>南港／台北 ➔ 高鐵嘉義站</b>：高鐵（約 1 hr 35 m，大學生 810～950 元）<br>
+        • <b>總計</b>：約 <b>4 小時 15 分</b>｜<b>1,030 ～ 1,258 元</b>（高鐵站轉免費 BRT 進市區約 25 分）
+      </p>
     </div>
 
     <div class="card">
@@ -426,8 +445,7 @@
         <select id="expStage" class="full">
           <option value="交通預付">階段：交通預付（雙鐵／好行）</option>
           <option value="花蓮">階段：1/21～23 花蓮</option>
-          <option value="高雄">階段：1/23～24 高雄</option>
-          <option value="嘉義">階段：1/24～27 嘉義</option>
+          <option value="嘉義">階段：1/23～27 嘉義</option>
           <option value="阿里山" selected>階段：1/28～29 阿里山</option>
         </select>
       </div>
@@ -525,7 +543,7 @@
   }
   updateCountdown();
 
-  // ================= 2. 可編輯每日行程資料 =================
+  // ================= 2. 可編輯每日行程資料（已更新 1/23 住嘉義版本） =================
   const defaultItinerary = [
     {
       day: "Day 1", date: "1/21 (四)", city: "台北 ➔ 花蓮", stay: "宿：花蓮",
@@ -540,26 +558,30 @@
       day: "Day 2", date: "1/22 (五)", city: "花蓮深度遊", stay: "宿：花蓮",
       items: [
         { time: "09:30", title: "吉安慶修院 & 鯉魚潭", desc: "花蓮縱谷線半日遊，散步拍照。", map: "吉安慶修院", transitToHere: "" },
-        { time: "15:00", title: "花蓮文創園區 & 市區咖啡廳", desc: "逛文創小店、採買名產。", map: "花蓮文化創意產業園區", transitToHere: "🛵 騎車 約 25 分鐘" }
+        { time: "15:00", title: "花蓮文創園區 & 市區咖啡廳", desc: "逛文創小店、採買麻糬與剝皮辣椒伴手禮。", map: "花蓮文化創意產業園區", transitToHere: "🛵 騎車 約 25 分鐘" }
       ]
     },
     {
-      day: "Day 3", date: "1/23 (六)", city: "花蓮 ➔ 高雄", stay: "宿：高雄友人家",
+      day: "Day 3", date: "1/23 (六)", city: "花蓮 ➔ 嘉義", stay: "宿：嘉義",
       items: [
-        { time: "10:30", title: "花蓮退房 & 採買伴手禮", desc: "市區吃早午餐、買麻糬或剝皮辣椒。", map: "花蓮車站", transitToHere: "" },
-        { time: "13:30", title: "搭南迴線火車 ➔ 高雄車站", desc: "本趟最長車程，搭新自強 3000 直達車，傍晚抵達與友人會合。", map: "高雄車站", transitToHere: "🚂 台鐵新自強 約 4 小時" }
+        { time: "10:30", title: "花蓮退房 & 市區早午餐", desc: "整理行李前往花蓮車站，準備長途移動到嘉義。", map: "花蓮車站", transitToHere: "" },
+        { time: "午後出發", title: "花蓮 ➔ 嘉義（提前一晚入住嘉義）", desc: "省錢選往南經新左營轉台鐵（約 5h40m / 610~694元）；求快選往北經南港轉高鐵（約 4h15m / 1030~1258元）。", map: "嘉義車站", transitToHere: "🚂 轉乘台鐵 5h40m ／ 轉高鐵 4h15m" },
+        { time: "晚間", title: "抵達嘉義 & 文化路夜市", desc: "入住嘉義住宿，晚上逛文化路夜市吃火雞肉飯、林聰明砂鍋魚頭。", map: "文化路夜市", transitToHere: "🚶 步行／公車 約 15 分鐘" }
       ]
     },
     {
-      day: "Day 4", date: "1/24 (日)", city: "高雄 ➔ 嘉義", stay: "宿：嘉義（雲嘉友會）",
+      day: "Day 4-6", date: "1/24 - 1/26", city: "嘉義雲嘉友會", stay: "宿：嘉義（雲嘉友會）",
       items: [
-        { time: "10:30", title: "高雄車站出發 ➔ 台鐵嘉義站", desc: "搭台鐵自強號或區間快車北上，前往雲嘉友會報到。", map: "嘉義車站", transitToHere: "🚂 台鐵自強號 約 1 hr 20 m" }
+        { time: "1/24 (日) 早上", title: "雲嘉友會 Day 1 報到", desc: "前一晚已住嘉義，早上從容前往報到參加活動！", map: "嘉義市", transitToHere: "" },
+        { time: "1/25 - 1/26", title: "雲嘉友會 Day 2 ～ Day 3", desc: "友會活動進行中；1/26 活動結束後入住嘉義自訂住宿。", map: "嘉義市", transitToHere: "" }
       ]
     },
     {
-      day: "Day 5-7", date: "1/25 - 1/27", city: "嘉義雲嘉友會", stay: "宿：嘉義（雲嘉友會）",
+      day: "Day 7", date: "1/27 (三)", city: "嘉義市區自由行", stay: "宿：嘉義（自訂住宿）",
       items: [
-        { time: "1/25 - 1/27", title: "雲嘉友會活動 Day 2 ～ Day 4", desc: "參與友會營隊活動；1/27 晚上記得把阿里山要穿的發熱衣、羽絨外套、毛帽分裝進小背包！", map: "嘉義市", transitToHere: "" }
+        { time: "10:00", title: "檜意森活村 & 嘉義製材所", desc: "日式木造建築群散步拍照、體驗文創小店。", map: "檜意森活村", transitToHere: "" },
+        { time: "14:00", title: "故宮南院 或 蘭潭水庫", desc: "可搭嘉義公車前往故宮南院看展，或至蘭潭風景區散步。", map: "國立故宮博物院南部院區", transitToHere: "🚌 嘉義公車 約 35 分鐘" },
+        { time: "21:00", title: "整理阿里山過夜小背包", desc: "把發熱衣、厚羽絨外套、毛帽、手套、暖暖包與暈車藥分裝進隨身小背包！", map: "嘉義車站", transitToHere: "" }
       ]
     },
     {
@@ -581,12 +603,13 @@
     }
   ];
 
-  let itineraryData = JSON.parse(localStorage.getItem("trip2027_itinerary_v2")) || defaultItinerary;
+  // 使用 v3 key 確保載入最新 1/23 住嘉義的預設資料
+  let itineraryData = JSON.parse(localStorage.getItem("trip2027_itinerary_v3")) || defaultItinerary;
   let activeDayIdx = 0;
-  let editingItemIdx = -1; // -1 表示新增
+  let editingItemIdx = -1;
 
   function saveItineraryToStorage() {
-    localStorage.setItem("trip2027_itinerary_v2", JSON.stringify(itineraryData));
+    localStorage.setItem("trip2027_itinerary_v3", JSON.stringify(itineraryData));
   }
 
   function renderItinerary() {
@@ -601,7 +624,6 @@
     let itemsHtml = "";
 
     d.items.forEach((item, idx) => {
-      // 如果不是第一站，在上方插入「兩點之間的 Google 路線連接器」
       if (idx > 0) {
         const prevItem = d.items[idx - 1];
         const originQuery = encodeURIComponent(prevItem.map || prevItem.title);
@@ -743,22 +765,22 @@
   }
 
   function resetItinerary() {
-    if (!confirm("確定要清除自訂修改，恢復成最初預設的 9 天行程嗎？")) return;
+    if (!confirm("確定要清除自訂修改，恢復成預設的 9 天行程嗎？")) return;
     itineraryData = JSON.parse(JSON.stringify(defaultItinerary));
     saveItineraryToStorage();
     renderItinerary();
   }
   renderItinerary();
 
-  // ================= 3. 搶票清單 =================
+  // ================= 3. 搶票清單（已同步更新 1/23 移動） =================
   const defaultTickets = [
     { id: "t1", alarm: "2026/12/24 (四) 00:00 開搶", route: "1/21 (四) 台鐵：台北 ➔ 花蓮", detail: "新自強 3000｜大學生 5～7 折（220～308元）", done: false },
-    { id: "t2", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 台鐵：花蓮 ➔ 高雄", detail: "新自強 3000｜大學生 7～8 折（494～564元）", done: false },
-    { id: "t3", alarm: "2026/12/27 (日) 00:00 開搶", route: "1/24 (日) 台鐵：高雄 ➔ 嘉義", detail: "自強號大學生 5 折（123元）或刷悠遊卡區間快", done: false },
+    { id: "t2", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 台鐵：花蓮 ➔ 新左營（或南港）", detail: "往南轉台鐵省錢線（494元起）或 往北轉高鐵快速線（220元起）", done: false },
+    { id: "t3", alarm: "2026/12/26～27 00:00 開搶", route: "1/23 (六) 轉乘段：新左營 ➔ 嘉義（或高鐵南港 ➔ 嘉義）", detail: "12/26 搶台鐵嘉左段（115元起）；12/27 搶高鐵大學生票（810元起）", done: false },
     { id: "t4", alarm: "2026/12/30 (三) 00:00 開搶", route: "1/28～29 台灣好行：嘉義 ↔ 阿里山", detail: "7322C 來回劃位套票（480元，去09:10/回13:40）", done: false },
     { id: "t5", alarm: "2027/01/01 (五) 00:00 開搶", route: "1/29 (五) 高鐵：嘉義 ➔ 台北", detail: "週五傍晚北上｜大學生 75 折（810元）", done: false }
   ];
-  let tickets = JSON.parse(localStorage.getItem("trip2027_tickets")) || defaultTickets;
+  let tickets = JSON.parse(localStorage.getItem("trip2027_tickets_v3")) || defaultTickets;
 
   function renderTickets() {
     document.getElementById("ticketList").innerHTML = tickets.map((t, idx) => `
@@ -776,7 +798,7 @@
   }
   function toggleTicket(idx) {
     tickets[idx].done = !tickets[idx].done;
-    localStorage.setItem("trip2027_tickets", JSON.stringify(tickets));
+    localStorage.setItem("trip2027_tickets_v3", JSON.stringify(tickets));
     renderTickets();
   }
   renderTickets();
