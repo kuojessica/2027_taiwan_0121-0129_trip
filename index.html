@@ -1,1651 +1,978 @@
 <!DOCTYPE html>
-
 <html lang="zh-TW">
-
 <head>
-
   <meta charset="UTF-8" />
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
   <title>2027 寒假環半島｜花蓮・高雄・嘉義・阿里山 9日行</title>
-
   <style>
-
     :root {
-
       --bg-paper: #faf6f0;
-
       --card-bg: #ffffff;
-
       --ink: #2f2a24;
-
       --muted: #7a7064;
-
-      --accent: #d96b43;      /* 暖橘紅 */
-
+      --accent: #d96b43;
       --accent-soft: #f9e8e0;
-
-      --green: #4a7c59;       /* 森林綠 */
-
+      --green: #4a7c59;
       --green-soft: #e6f0e9;
-
-      --blue: #3b6e8c;        /* 鐵道藍 */
-
+      --blue: #3b6e8c;
       --blue-soft: #e4eef4;
-
       --tape: rgba(235, 213, 165, 0.72);
-
       --border: #e5dccf;
-
       --shadow: 0 4px 12px rgba(47, 42, 36, 0.06);
-
     }
-
- 
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
-
       margin: 0;
-
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-
       background-color: var(--bg-paper);
-
       background-image: radial-gradient(#dfd6c7 1px, transparent 1px);
-
       background-size: 18px 18px;
-
       color: var(--ink);
-
-      padding-bottom: 84px;
-
+      padding-bottom: 86px;
       line-height: 1.55;
-
     }
-
- 
-
-    /* 頂部手帳封面區 */
 
     header {
-
       background: linear-gradient(135deg, #fffdf9 0%, #f5ece0 100%);
-
       border-bottom: 2px dashed var(--border);
-
-      padding: 20px 16px 16px;
-
-      position: relative;
-
+      padding: 18px 16px 14px;
       text-align: center;
-
     }
-
     .washi-tape {
-
       width: 110px;
-
-      height: 22px;
-
+      height: 20px;
       background: var(--tape);
-
-      margin: 0 auto 8px;
-
+      margin: 0 auto 6px;
       transform: rotate(-1.5deg);
-
       border-left: 2px dotted rgba(0,0,0,0.1);
-
       border-right: 2px dotted rgba(0,0,0,0.1);
-
     }
-
-    header h1 {
-
-      margin: 0;
-
-      font-size: 1.32rem;
-
-      letter-spacing: 0.5px;
-
-      color: var(--ink);
-
-    }
-
-    .subtitle {
-
-      font-size: 0.85rem;
-
-      color: var(--muted);
-
-      margin-top: 4px;
-
-    }
-
+    header h1 { margin: 0; font-size: 1.28rem; letter-spacing: 0.5px; }
+    .subtitle { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
     .countdown-box {
-
       display: inline-flex;
-
       align-items: center;
-
-      gap: 8px;
-
+      gap: 6px;
       background: var(--accent-soft);
-
       color: var(--accent);
-
       font-weight: 700;
-
-      font-size: 0.88rem;
-
-      padding: 6px 14px;
-
+      font-size: 0.85rem;
+      padding: 5px 14px;
       border-radius: 999px;
-
-      margin-top: 10px;
-
+      margin-top: 8px;
       border: 1px solid rgba(217, 107, 67, 0.25);
-
     }
 
- 
-
-    /* 主內容容器 */
-
-    main {
-
-      max-width: 640px;
-
-      margin: 0 auto;
-
-      padding: 14px 14px 24px;
-
-    }
-
+    main { max-width: 640px; margin: 0 auto; padding: 14px 14px 24px; }
     .tab-section { display: none; animation: fadeIn 0.2s ease; }
-
     .tab-section.active { display: block; }
-
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
- 
-
-    /* 手帳卡片樣式 */
-
     .card {
-
       background: var(--card-bg);
-
       border: 1px solid var(--border);
-
       border-radius: 14px;
-
       padding: 15px;
-
       margin-bottom: 14px;
-
       box-shadow: var(--shadow);
-
-      position: relative;
-
     }
-
     .card-title {
-
       font-size: 1.02rem;
-
       font-weight: 700;
-
       margin: 0 0 10px;
-
       display: flex;
-
       align-items: center;
-
       justify-content: space-between;
-
       gap: 8px;
-
+      flex-wrap: wrap;
     }
-
     .badge {
-
       font-size: 0.75rem;
-
       padding: 2px 8px;
-
       border-radius: 6px;
-
       font-weight: 600;
-
       white-space: nowrap;
-
     }
-
     .badge-orange { background: var(--accent-soft); color: var(--accent); }
-
     .badge-green { background: var(--green-soft); color: var(--green); }
-
     .badge-blue { background: var(--blue-soft); color: var(--blue); }
 
- 
-
-    /* 重點提示便利貼 */
-
     .sticky-note {
-
       background: #fffbe6;
-
       border: 1px solid #f0e1a1;
-
       border-left: 4px solid #e6b800;
-
       border-radius: 10px;
-
-      padding: 12px 14px;
-
-      font-size: 0.88rem;
-
-      margin-bottom: 14px;
-
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
     }
-
     .sticky-note strong { color: #8c6d00; }
 
- 
-
-    /* 天數横向捲動選單 */
-
+    /* 天數選單 */
     .day-pills {
-
       display: flex;
-
       gap: 6px;
-
       overflow-x: auto;
-
       padding-bottom: 8px;
-
-      margin-bottom: 12px;
-
+      margin-bottom: 10px;
       scrollbar-width: none;
-
     }
-
     .day-pills::-webkit-scrollbar { display: none; }
-
     .day-pill {
-
       flex: 0 0 auto;
-
       padding: 6px 12px;
-
       border-radius: 999px;
-
       border: 1px solid var(--border);
-
       background: #fff;
-
       font-size: 0.82rem;
-
       font-weight: 600;
-
       color: var(--muted);
-
       cursor: pointer;
-
     }
+    .day-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .day-pill.active {
-
-      background: var(--ink);
-
-      color: #fff;
-
-      border-color: var(--ink);
-
-    }
-
- 
-
-    /* 行程時間軸 */
-
+    /* 行程時間軸與路程連接線 */
     .timeline-item {
-
       border-left: 2px dashed var(--accent);
-
       padding-left: 14px;
-
       margin-left: 6px;
-
-      padding-bottom: 14px;
-
+      padding-bottom: 6px;
       position: relative;
-
     }
-
-    .timeline-item:last-child { padding-bottom: 0; }
-
     .timeline-item::before {
-
       content: "";
-
       width: 10px;
-
       height: 10px;
-
       background: var(--accent);
-
       border-radius: 50%;
-
       position: absolute;
-
       left: -6px;
-
       top: 5px;
-
     }
-
+    .tl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
     .tl-time { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+    .tl-title { font-weight: 700; font-size: 0.98rem; margin: 2px 0; }
+    .tl-desc { font-size: 0.85rem; color: var(--muted); margin: 0 0 8px; }
+    .tl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-    .tl-title { font-weight: 700; font-size: 0.96rem; margin: 2px 0; }
-
-    .tl-desc { font-size: 0.85rem; color: var(--muted); margin: 0 0 6px; }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #faf7f2;
+      color: var(--ink);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mini-btn:hover { background: #efe9df; }
+    .mini-btn.danger { color: #b83b3b; }
 
     .map-btn {
-
       display: inline-flex;
-
       align-items: center;
-
       gap: 4px;
-
-      font-size: 0.78rem;
-
+      font-size: 0.76rem;
       font-weight: 600;
-
       color: var(--blue);
-
       background: var(--blue-soft);
-
       padding: 4px 10px;
-
       border-radius: 6px;
-
       text-decoration: none;
-
     }
 
- 
-
-    /* 搶票與車次卡片 */
-
-    .ticket-row {
-
-      border-bottom: 1px dashed var(--border);
-
-      padding: 10px 0;
-
+    /* 兩站之間的 Google 路線連接區塊 */
+    .route-connector {
+      border-left: 2px dashed #b9c9d4;
+      margin-left: 6px;
+      padding: 8px 0 12px 14px;
     }
-
-    .ticket-row:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .ticket-top {
-
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: center;
-
-      gap: 8px;
-
-    }
-
-    .status-btn {
-
-      border: 1px solid var(--border);
-
-      background: #f8f5f0;
-
-      padding: 4px 10px;
-
-      border-radius: 8px;
-
-      font-size: 0.78rem;
-
-      font-weight: 700;
-
-      cursor: pointer;
-
-    }
-
-    .status-btn.done {
-
-      background: var(--green-soft);
-
-      color: var(--green);
-
-      border-color: var(--green);
-
-    }
-
- 
-
-    /* 分帳功能表單與列表 */
-
-    .form-grid {
-
-      display: grid;
-
-      grid-template-columns: 1fr 1fr;
-
-      gap: 8px;
-
-      margin-bottom: 10px;
-
-    }
-
-    .form-grid .full { grid-column: 1 / -1; }
-
-    input, select {
-
-      width: 100%;
-
-      padding: 9px 10px;
-
-      border: 1px solid var(--border);
-
-      border-radius: 8px;
-
-      font-size: 0.9rem;
-
-      background: #fffdfb;
-
-      color: var(--ink);
-
-    }
-
-    .btn-primary {
-
-      width: 100%;
-
-      background: var(--accent);
-
-      color: #fff;
-
-      border: none;
-
-      padding: 10px;
-
+    .route-box {
+      background: #f4f8fb;
+      border: 1px dashed #b9c9d4;
       border-radius: 10px;
-
-      font-size: 0.92rem;
-
-      font-weight: 700;
-
+      padding: 7px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+    .route-info {
+      color: var(--blue);
+      font-weight: 600;
       cursor: pointer;
-
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .route-link {
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
-    .btn-secondary {
-
-      background: var(--green-soft);
-
-      color: var(--green);
-
-      border: 1px solid rgba(74, 124, 89, 0.3);
-
-      padding: 6px 12px;
-
+    /* 表單與彈窗 */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-
-      font-size: 0.82rem;
-
-      font-weight: 700;
-
-      cursor: pointer;
-
+      font-size: 0.9rem;
+      background: #fffdfb;
+      color: var(--ink);
+      font-family: inherit;
     }
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(74, 124, 89, 0.3);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal 編輯視窗 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 26, 22, 0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* 搶票、分帳與行李樣式 */
+    .ticket-row { border-bottom: 1px dashed var(--border); padding: 10px 0; }
+    .ticket-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .status-btn {
+      border: 1px solid var(--border);
+      background: #f8f5f0;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-btn.done { background: var(--green-soft); color: var(--green); border-color: var(--green); }
 
     .expense-item {
-
       display: flex;
-
       justify-content: space-between;
-
       align-items: center;
-
       padding: 9px 0;
-
       border-bottom: 1px dashed var(--border);
-
       font-size: 0.88rem;
-
     }
-
     .expense-item:last-child { border-bottom: none; }
-
-    .del-btn {
-
-      background: none;
-
-      border: none;
-
-      color: #b5a99a;
-
-      font-size: 1rem;
-
-      cursor: pointer;
-
-      padding: 4px 6px;
-
-    }
-
+    .del-btn { background: none; border: none; color: #b5a99a; font-size: 1rem; cursor: pointer; padding: 4px 6px; }
     .settle-box {
-
       background: var(--green-soft);
-
       border-radius: 10px;
-
       padding: 12px;
-
       font-size: 0.88rem;
-
       color: #264631;
-
       margin-top: 10px;
-
     }
 
- 
-
-    /* 行李勾選清單 */
-
-    .progress-wrap {
-
-      background: #ece4d8;
-
-      height: 10px;
-
-      border-radius: 999px;
-
-      overflow: hidden;
-
-      margin: 8px 0 4px;
-
-    }
-
-    .progress-bar {
-
-      height: 100%;
-
-      background: var(--green);
-
-      width: 0%;
-
-      transition: width 0.25s ease;
-
-    }
-
+    .progress-wrap { background: #ece4d8; height: 10px; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+    .progress-bar { height: 100%; background: var(--green); width: 0%; transition: width 0.25s ease; }
     .check-item {
-
       display: flex;
-
       align-items: flex-start;
-
       gap: 10px;
-
       padding: 8px 4px;
-
       border-bottom: 1px solid #f2ece2;
-
       cursor: pointer;
-
       font-size: 0.9rem;
-
     }
-
     .check-item:last-child { border-bottom: none; }
-
-    .check-item input[type="checkbox"] {
-
-      width: 18px;
-
-      height: 18px;
-
-      margin-top: 2px;
-
-      accent-color: var(--green);
-
-      flex-shrink: 0;
-
-    }
-
-    .check-item.checked span {
-
-      text-decoration: line-through;
-
-      color: var(--muted);
-
-    }
-
- 
-
-    /* 底部手機導覽列 */
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
+    .check-item.checked span { text-decoration: line-through; color: var(--muted); }
 
     nav.bottom-nav {
-
       position: fixed;
-
-      bottom: 0;
-
-      left: 0;
-
-      right: 0;
-
+      bottom: 0; left: 0; right: 0;
       background: rgba(255, 253, 249, 0.96);
-
       backdrop-filter: blur(8px);
-
       border-top: 1px solid var(--border);
-
       display: flex;
-
       justify-content: space-around;
-
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-
       z-index: 100;
-
     }
-
     .nav-btn {
-
-      background: none;
-
-      border: none;
-
-      display: flex;
-
-      flex-direction: column;
-
-      align-items: center;
-
-      gap: 2px;
-
-      font-size: 0.74rem;
-
-      font-weight: 600;
-
-      color: var(--muted);
-
-      cursor: pointer;
-
-      padding: 4px 10px;
-
-      border-radius: 10px;
-
+      background: none; border: none;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.74rem; font-weight: 600; color: var(--muted);
+      cursor: pointer; padding: 4px 10px; border-radius: 10px;
     }
-
-    .nav-btn.active {
-
-      color: var(--accent);
-
-      background: var(--accent-soft);
-
-    }
-
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
     .nav-icon { font-size: 1.2rem; }
-
   </style>
-
 </head>
-
 <body>
 
- 
-
 <header>
-
   <div class="washi-tape"></div>
-
   <h1>🚂 2027 寒假環半島 9日手冊</h1>
-
   <div class="subtitle">台北 ➔ 花蓮 ➔ 高雄 ➔ 嘉義 ➔ 阿里山 ➔ 台北</div>
-
   <div class="countdown-box" id="countdownText">⏳ 計算出發倒數中...</div>
-
 </header>
 
- 
-
 <main>
-
-  <!-- 分頁 1：每日行程與地圖 -->
-
+  <!-- 分頁 1：可隨時編輯的每日行程與 Google 路線 -->
   <section id="tab-itinerary" class="tab-section active">
-
     <div class="sticky-note">
-
-      <strong>📌 9天住宿總覽：</strong>1/21～22 花蓮（2晚）➔ 1/23 高雄友人家（1晚）➔ 1/24～27 嘉義雲嘉友會（4晚）➔ 1/28 阿里山園區（1晚）➔ 1/29 回台北。
-
+      <strong>✏️ 動態編輯與 Google 路線：</strong>可隨時新增、修改或上下移動景點；兩站之間會自動產生 <strong>「Google 查路線」</strong> 按鈕，查完車程可直接點擊藍色標籤更新時間！
     </div>
-
- 
 
     <div class="day-pills" id="dayPills"></div>
-
     <div id="dayContent"></div>
 
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+      <button class="mini-btn" onclick="exportItineraryText()">📋 複製當日文字行程</button>
+      <button class="mini-btn danger" onclick="resetItinerary()">↺ 恢復預設行程</button>
+    </div>
   </section>
-
- 
 
   <!-- 分頁 2：乘車與搶票鬧鐘 -->
-
   <section id="tab-transport" class="tab-section">
-
     <div class="sticky-note">
-
       <strong>🪪 乘車必備提醒：</strong>台鐵、高鐵大學生票與阿里山門票（100元），現場皆須查驗<strong>蓋有 115-1 註冊章的實體學生證正本</strong>！
-
     </div>
 
- 
-
     <div class="card">
-
       <div class="card-title">
-
         <span>⏰ 雙鐵與好行搶票鬧鐘（點按鈕切換狀態）</span>
-
       </div>
-
       <div id="ticketList"></div>
-
     </div>
-
- 
 
     <div class="card">
-
       <div class="card-title">
-
         <span>🚌 1/28～1/29 台灣好行阿里山線時刻表</span>
-
         <span class="badge badge-blue">B線 7322C / A線 7329</span>
-
       </div>
-
       <p style="font-size:0.86rem; margin:0 0 8px;">
-
         <strong>1/28（四）去程上山（台鐵嘉義站發車）：</strong><br>
-
         • <b>08:40</b>（7322C 台灣好行）➔ 11:10 抵阿里山<br>
-
         • <b>09:10</b>（7322C 台灣好行）➔ 11:40 抵阿里山（最推薦）<br>
-
         • <b>10:10</b>（7322 一般公車）➔ 12:40 抵阿里山
-
       </p>
-
       <p style="font-size:0.86rem; margin:0;">
-
         <strong>1/29（五）回程下山（阿里山轉運站發車）：</strong><br>
-
         • <b>13:40</b>（7322C 往台鐵嘉義站）➔ 16:10 抵達，領行李＋後站搭免費 BRT（25分）接 17:18 或 17:48 高鐵回台北！<br>
-
         • <b>13:30</b>（7329 往高鐵嘉義站）➔ 16:10 直達高鐵站，接 16:48 或 17:18 高鐵。
-
       </p>
-
     </div>
-
   </section>
-
- 
 
   <!-- 分頁 3：同行夥伴分帳 -->
-
   <section id="tab-expense" class="tab-section">
-
     <div class="card">
-
       <div class="card-title">
-
         <span>👥 同行夥伴設定（用逗號分隔）</span>
-
         <button class="btn-secondary" onclick="updateMembers()">更新名單</button>
-
       </div>
-
       <input type="text" id="membersInput" value="芷瑜, 夥伴A, 夥伴B, 夥伴C" />
-
     </div>
 
- 
-
     <div class="card">
-
       <div class="card-title"><span>➕ 新增一筆共同花費</span></div>
-
       <div class="form-grid">
-
         <input type="text" id="expTitle" class="full" placeholder="項目名稱（例：阿里山四人房住宿、火雞肉飯）" />
-
         <input type="number" id="expAmount" placeholder="總金額（NTD）" inputmode="numeric" />
-
         <select id="expPayer"></select>
-
         <select id="expStage" class="full">
-
           <option value="交通預付">階段：交通預付（雙鐵／好行）</option>
-
           <option value="花蓮">階段：1/21～23 花蓮</option>
-
           <option value="高雄">階段：1/23～24 高雄</option>
-
           <option value="嘉義">階段：1/24～27 嘉義</option>
-
           <option value="阿里山" selected>階段：1/28～29 阿里山</option>
-
         </select>
-
       </div>
-
       <button class="btn-primary" onclick="addExpense()">記上一筆（全員均分）</button>
-
     </div>
 
- 
-
     <div class="card">
-
       <div class="card-title">
-
         <span>📊 自動結算：多退少補</span>
-
         <button class="btn-secondary" onclick="copySettlement()">複製結算貼群組</button>
-
       </div>
-
       <div id="settlementSummary" style="font-size:0.88rem;"></div>
-
       <div class="settle-box" id="settlementTransfers"></div>
-
     </div>
-
- 
 
     <div class="card">
-
       <div class="card-title">
-
         <span>🧾 花費明細紀錄</span>
-
         <span class="badge badge-orange" id="totalBadge">總計 $0</span>
-
       </div>
-
       <div id="expenseList"></div>
-
     </div>
-
   </section>
-
- 
 
   <!-- 分頁 4：行李打包清單 -->
-
   <section id="tab-packing" class="tab-section">
-
     <div class="card">
-
       <div class="card-title">
-
         <span>🎒 行李打包完成度</span>
-
         <span class="badge badge-green" id="packPercent">0%</span>
-
       </div>
-
       <div class="progress-wrap"><div class="progress-bar" id="packBar"></div></div>
-
       <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
-
         💡 1/28 上阿里山前，大行李放「台鐵嘉義站行李房」，只背小背包＋極度保暖衣物上山！
-
       </div>
-
     </div>
-
- 
-
     <div id="packingContainer"></div>
-
   </section>
-
 </main>
 
- 
+<!-- 新增 / 編輯景點視窗 -->
+<div class="modal-backdrop" id="itemModal">
+  <div class="modal-card">
+    <div class="card-title">
+      <span id="modalTitle">➕ 新增目的地／行程</span>
+      <button class="del-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <input type="text" id="mTime" placeholder="時間（例：14:30 或 下午）" />
+      <input type="text" id="mMap" placeholder="Google Maps 地標關鍵字" />
+      <input type="text" id="mTitle" class="full" placeholder="目的地／活動名稱（必填）" />
+      <textarea id="mDesc" class="full" rows="2" placeholder="備註說明（交通提醒、美食推薦等）"></textarea>
+      <input type="text" id="mTransit" class="full" placeholder="前往此站的交通與車程（例：🚌 台灣好行 2hr 30m）" />
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="mini-btn" style="flex:1; padding:10px;" onclick="closeModal()">取消</button>
+      <button class="btn-primary" style="flex:2;" onclick="saveModalItem()">儲存變更</button>
+    </div>
+  </div>
+</div>
 
 <nav class="bottom-nav">
-
   <button class="nav-btn active" onclick="switchTab('itinerary', this)">
-
     <span class="nav-icon">🗓️</span><span>每日行程</span>
-
   </button>
-
   <button class="nav-btn" onclick="switchTab('transport', this)">
-
     <span class="nav-icon">🚂</span><span>車次搶票</span>
-
   </button>
-
   <button class="nav-btn" onclick="switchTab('expense', this)">
-
     <span class="nav-icon">💰</span><span>夥伴分帳</span>
-
   </button>
-
   <button class="nav-btn" onclick="switchTab('packing', this)">
-
     <span class="nav-icon">🎒</span><span>行李清單</span>
-
   </button>
-
 </nav>
 
- 
-
 <script>
-
   // ================= 1. 出發倒數計時 =================
-
   function updateCountdown() {
-
     const tripStart = new Date("2027-01-21T07:30:00+08:00").getTime();
-
     const tripEnd = new Date("2027-01-29T22:00:00+08:00").getTime();
-
     const now = Date.now();
-
     const el = document.getElementById("countdownText");
-
     if (now < tripStart) {
-
       const diff = tripStart - now;
-
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-
       el.textContent = `⏳ 距離 1/21 出發還有 ${days} 天 ${hours} 小時`;
-
     } else if (now <= tripEnd) {
-
       const dayNum = Math.floor((now - tripStart) / (1000 * 60 * 60 * 24)) + 1;
-
       el.textContent = `🎉 環半島旅程進行中！目前是 Day ${dayNum}`;
-
     } else {
-
       el.textContent = `✨ 2027 寒假環半島圓滿完成！`;
-
     }
-
   }
-
   updateCountdown();
 
- 
-
-  // ================= 2. 每日行程資料 =================
-
-  const itineraryData = [
-
+  // ================= 2. 可編輯每日行程資料 =================
+  const defaultItinerary = [
     {
-
       day: "Day 1", date: "1/21 (四)", city: "台北 ➔ 花蓮", stay: "宿：花蓮",
-
       items: [
-
-        { time: "07:30 - 10:30", title: "台北出發 ➔ 花蓮火車站", desc: "搭乘台鐵新自強 3000（大學生 5～7 折，車程約 2 hr 15 m）。", map: "花蓮車站" },
-
-        { time: "12:30 - 17:30", title: "花蓮市區午餐 & 海線放空", desc: "租機車或搭公車前往七星潭看海、市區文創園區逛逛。", map: "七星潭" },
-
-        { time: "18:30", title: "東大門夜市晚餐", desc: "品嚐花蓮在地小吃，晚間返回花蓮市區住宿休息。", map: "東大門夜市" }
-
+        { time: "07:30", title: "台北車站出發", desc: "搭乘台鐵新自強 3000（大學生 5～7 折）。", map: "台北車站", transitToHere: "" },
+        { time: "10:15", title: "抵達花蓮火車站 & 午餐", desc: "租機車或寄放行李後，先去市區吃午餐。", map: "花蓮車站", transitToHere: "🚂 台鐵新自強 約 2 hr 15 m" },
+        { time: "14:00", title: "七星潭看海放空", desc: "吹海風拍照、沿海線慢遊。", map: "七星潭", transitToHere: "🛵 騎車／公車 約 15 分鐘" },
+        { time: "18:30", title: "東大門夜市晚餐", desc: "品嚐花蓮在地小吃，晚間返回市區住宿。", map: "東大門夜市", transitToHere: "🛵 騎車／公車 約 20 分鐘" }
       ]
-
     },
-
     {
-
       day: "Day 2", date: "1/22 (五)", city: "花蓮深度遊", stay: "宿：花蓮",
-
       items: [
-
-        { time: "09:00 - 16:30", title: "花蓮全日行程（縱谷線或海線）", desc: "可依天氣安排太魯閣周邊、鯉魚潭或慶修院等景點。", map: "吉安慶修院" },
-
-        { time: "20:00", title: "確認隔天南迴火車票", desc: "提前確認 1/23 下午往高雄的新自強 3000 車票與座位。", map: "花蓮車站" }
-
+        { time: "09:30", title: "吉安慶修院 & 鯉魚潭", desc: "花蓮縱谷線半日遊，散步拍照。", map: "吉安慶修院", transitToHere: "" },
+        { time: "15:00", title: "花蓮文創園區 & 市區咖啡廳", desc: "逛文創小店、採買名產。", map: "花蓮文化創意產業園區", transitToHere: "🛵 騎車 約 25 分鐘" }
       ]
-
     },
-
     {
-
       day: "Day 3", date: "1/23 (六)", city: "花蓮 ➔ 高雄", stay: "宿：高雄友人家",
-
       items: [
-
-        { time: "10:00 - 12:30", title: "花蓮退房 & 採買伴手禮", desc: "市區吃早午餐、購買麻糬或剝皮辣椒。", map: "花蓮市區" },
-
-        { time: "13:30 - 17:45", title: "南迴線移動：花蓮 ➔ 高雄", desc: "本趟最長車程（約 4 小時），搭乘新自強 3000 直達車，準備好離線影片與行動電源。", map: "高雄車站" },
-
-        { time: "18:30", title: "抵達高雄與友人會合", desc: "前往高雄友人家寄放行李、共進晚餐。", map: "高雄車站" }
-
+        { time: "10:30", title: "花蓮退房 & 採買伴手禮", desc: "市區吃早午餐、買麻糬或剝皮辣椒。", map: "花蓮車站", transitToHere: "" },
+        { time: "13:30", title: "搭南迴線火車 ➔ 高雄車站", desc: "本趟最長車程，搭新自強 3000 直達車，傍晚抵達與友人會合。", map: "高雄車站", transitToHere: "🚂 台鐵新自強 約 4 小時" }
       ]
-
     },
-
     {
-
       day: "Day 4", date: "1/24 (日)", city: "高雄 ➔ 嘉義", stay: "宿：嘉義（雲嘉友會）",
-
       items: [
-
-        { time: "10:30 - 12:00", title: "高雄出發 ➔ 台鐵嘉義站", desc: "搭乘台鐵自強號或區間快車北上（車程約 1 hr 20 m）。", map: "嘉義車站" },
-
-        { time: "下午", title: "嘉義雲嘉友會報到", desc: "正式展開為期四天的雲嘉友會活動！", map: "嘉義市" }
-
+        { time: "10:30", title: "高雄車站出發 ➔ 台鐵嘉義站", desc: "搭台鐵自強號或區間快車北上，前往雲嘉友會報到。", map: "嘉義車站", transitToHere: "🚂 台鐵自強號 約 1 hr 20 m" }
       ]
-
     },
-
     {
-
       day: "Day 5-7", date: "1/25 - 1/27", city: "嘉義雲嘉友會", stay: "宿：嘉義（雲嘉友會）",
-
       items: [
-
-        { time: "1/25 (一) - 1/27 (三)", title: "雲嘉友會活動 Day 2 ～ Day 4", desc: "參與友會營隊／交流活動；1/27 晚上記得把阿里山要穿的發熱衣、羽絨外套、毛帽分裝進小背包！", map: "嘉義市" }
-
+        { time: "1/25 - 1/27", title: "雲嘉友會活動 Day 2 ～ Day 4", desc: "參與友會營隊活動；1/27 晚上記得把阿里山要穿的發熱衣、羽絨外套、毛帽分裝進小背包！", map: "嘉義市", transitToHere: "" }
       ]
-
     },
-
     {
-
       day: "Day 8", date: "1/28 (四)", city: "嘉義 ➔ 阿里山", stay: "宿：阿里山園區",
-
       items: [
-
-        { time: "08:30", title: "台鐵嘉義站寄放大行李", desc: "將大件行李寄放於車站旁「台鐵行李房」（約 50～70 元/天），只背過夜小包上山。", map: "台鐵嘉義站行李房" },
-
-        { time: "09:10 - 11:40", title: "台灣好行 7322C 上阿里山", desc: "車程約 2.5 小時，山路彎多建議出發前 30 分鐘先吃暈車藥！", map: "阿里山轉運站" },
-
-        { time: "12:00 - 16:00", title: "購票、午餐 & 神木群步道", desc: "出示實體學生證買園區半票（100元）；下午漫步姊妹潭、受鎮宮、巨木群棧道。", map: "阿里山國家森林遊樂區" },
-
-        { time: "16:30 前", title: "必做！購買隔天祝山小火車票", desc: "務必於 16:30 前至阿里山車站買好祝山線單程上山車票（150元），並確認隔天發車時刻。", map: "阿里山車站" }
-
+        { time: "08:30", title: "台鐵嘉義站寄放大行李", desc: "將大行李寄放於車站旁「台鐵行李房」（約 50～70 元/天），只背過夜小包上山。", map: "台鐵嘉義站行李房", transitToHere: "" },
+        { time: "09:10", title: "搭台灣好行 7322C 上阿里山", desc: "11:40 抵達轉運站；山路彎多建議出發前 30 分鐘先吃暈車藥！", map: "阿里山轉運站", transitToHere: "🚌 台灣好行 7322C 約 2 hr 30 m" },
+        { time: "13:00", title: "神木群步道 & 姊妹潭", desc: "出示實體學生證買園區半票（100元），下午漫步巨木群棧道。", map: "阿里山國家森林遊樂區", transitToHere: "🚶 園區步行 約 15 分鐘" },
+        { time: "16:30 前", title: "必做！買隔天祝山小火車票", desc: "務必於 16:30 前至阿里山車站買好祝山線單程上山車票（150元）。", map: "阿里山車站", transitToHere: "🚶 步行回車站" }
       ]
-
     },
-
     {
-
       day: "Day 9", date: "1/29 (五)", city: "祝山日出 ➔ 台北", stay: "宿：溫暖的家",
-
       items: [
-
-        { time: "清晨日出前", title: "搭祝山小火車看日出", desc: "全副武裝（0～5°C）搭小火車上祝山，欣賞日出雲海後，沿祝山觀日步道／沼平公園走路下山（0元）。", map: "祝山觀日平台" },
-
-        { time: "11:00 - 13:00", title: "旅館退房 & 園區午餐", desc: "整理行李退房，於園區餐廳或便利商店用餐。", map: "阿里山轉運站" },
-
-        { time: "13:40 - 16:10", title: "台灣好行 7322C 下山回嘉義", desc: "抵達台鐵嘉義站後領回寄放的大行李，步行至後站「嘉義轉運中心」搭免費高鐵快捷公車（BRT，約 25 分鐘）。", map: "高鐵嘉義站" },
-
-        { time: "17:18 / 17:48", title: "搭高鐵平安返回台北", desc: "出示實體學生證搭乘北上高鐵（約 1 hr 35 m 抵台北），結束充實的 9 天環半島！", map: "高鐵台北站" }
-
+        { time: "清晨日出前", title: "祝山觀日平台看日出", desc: "全副武裝（0～5°C）搭小火車上山，看完日出後沿步道走路下山（0元）。", map: "祝山觀日平台", transitToHere: "🚂 祝山小火車 約 25 分鐘" },
+        { time: "13:40", title: "台灣好行 7322C 下山回嘉義", desc: "16:10 抵台鐵嘉義站領大行李，後站搭免費 BRT（約 25 分鐘）往高鐵站。", map: "高鐵嘉義站", transitToHere: "🚌 好行 2.5hr + BRT 25m" },
+        { time: "17:18", title: "搭高鐵平安返回台北", desc: "出示實體學生證搭乘北上高鐵，結束充實的 9 天環半島！", map: "高鐵台北站", transitToHere: "🚄 高鐵 約 1 hr 35 m" }
       ]
-
     }
-
   ];
 
- 
-
+  let itineraryData = JSON.parse(localStorage.getItem("trip2027_itinerary_v2")) || defaultItinerary;
   let activeDayIdx = 0;
+  let editingItemIdx = -1; // -1 表示新增
+
+  function saveItineraryToStorage() {
+    localStorage.setItem("trip2027_itinerary_v2", JSON.stringify(itineraryData));
+  }
 
   function renderItinerary() {
-
     const pillsEl = document.getElementById("dayPills");
-
     pillsEl.innerHTML = itineraryData.map((d, i) => `
-
       <button class="day-pill ${i === activeDayIdx ? 'active' : ''}" onclick="selectDay(${i})">
-
         ${d.day} (${d.date.split(' ')[0]})
-
       </button>
-
     `).join("");
 
- 
-
     const d = itineraryData[activeDayIdx];
+    let itemsHtml = "";
+
+    d.items.forEach((item, idx) => {
+      // 如果不是第一站，在上方插入「兩點之間的 Google 路線連接器」
+      if (idx > 0) {
+        const prevItem = d.items[idx - 1];
+        const originQuery = encodeURIComponent(prevItem.map || prevItem.title);
+        const destQuery = encodeURIComponent(item.map || item.title);
+        const googleDirUrl = `https://www.google.com/maps/dir/?api=1&origin=${originQuery}&destination=${destQuery}&travelmode=transit`;
+        const transitLabel = item.transitToHere ? item.transitToHere : "點擊填寫路程時間";
+
+        itemsHtml += `
+          <div class="route-connector">
+            <div class="route-box">
+              <span class="route-info" onclick="quickEditTransit(${idx})" title="點擊直接更新交通方式與時間">
+                🧭 ${transitLabel} ✎
+              </span>
+              <a class="route-link" href="${googleDirUrl}" target="_blank">
+                Google 查路線 ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      itemsHtml += `
+        <div class="timeline-item">
+          <div class="tl-header">
+            <div class="tl-time">${item.time}</div>
+            <div class="tl-actions">
+              ${idx > 0 ? `<button class="mini-btn" onclick="moveItem(${idx}, -1)" title="上移">↑</button>` : ''}
+              ${idx < d.items.length - 1 ? `<button class="mini-btn" onclick="moveItem(${idx}, 1)" title="下移">↓</button>` : ''}
+              <button class="mini-btn" onclick="openEditModal(${idx})">✏️ 編輯</button>
+              <button class="mini-btn danger" onclick="deleteItem(${idx})">✕</button>
+            </div>
+          </div>
+          <div class="tl-title">${item.title}</div>
+          <div class="tl-desc">${item.desc || ""}</div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.map || item.title)}" target="_blank">
+            📍 地圖定位（${item.map || item.title}）
+          </a>
+        </div>
+      `;
+    });
 
     document.getElementById("dayContent").innerHTML = `
-
       <div class="card">
-
         <div class="card-title">
-
           <span>${d.day}｜${d.date}・${d.city}</span>
-
           <span class="badge badge-orange">${d.stay}</span>
-
         </div>
-
-        ${d.items.map(item => `
-
-          <div class="timeline-item">
-
-            <div class="tl-time">${item.time}</div>
-
-            <div class="tl-title">${item.title}</div>
-
-            <div class="tl-desc">${item.desc}</div>
-
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.map)}" target="_blank">
-
-              📍 開啟 Google Maps（${item.map}）
-
-            </a>
-
-          </div>
-
-        `).join("")}
-
+        ${itemsHtml || '<div style="color:var(--muted); font-size:0.88rem; margin-bottom:10px;">這天還沒有安排景點，點下方按鈕新增吧！</div>'}
+        <button class="btn-primary" style="margin-top:14px;" onclick="openAddModal()">➕ 在 ${d.day} 新增目的地／行程</button>
       </div>
-
     `;
-
   }
 
   function selectDay(idx) { activeDayIdx = idx; renderItinerary(); }
 
+  function moveItem(idx, dir) {
+    const items = itineraryData[activeDayIdx].items;
+    const target = idx + dir;
+    if (target < 0 || target >= items.length) return;
+    [items[idx], items[target]] = [items[target], items[idx]];
+    saveItineraryToStorage();
+    renderItinerary();
+  }
+
+  function deleteItem(idx) {
+    if (!confirm("確定要刪除這個行程站點嗎？")) return;
+    itineraryData[activeDayIdx].items.splice(idx, 1);
+    saveItineraryToStorage();
+    renderItinerary();
+  }
+
+  function quickEditTransit(idx) {
+    const current = itineraryData[activeDayIdx].items[idx].transitToHere || "";
+    const input = prompt("輸入從上一站到這站的交通方式與時間\n（例如：🚌 台灣好行 2hr 30m 或 🛵 騎車 15分）：", current);
+    if (input !== null) {
+      itineraryData[activeDayIdx].items[idx].transitToHere = input.trim();
+      saveItineraryToStorage();
+      renderItinerary();
+    }
+  }
+
+  function openAddModal() {
+    editingItemIdx = -1;
+    document.getElementById("modalTitle").textContent = `➕ 在 ${itineraryData[activeDayIdx].day} 新增目的地`;
+    document.getElementById("mTime").value = "";
+    document.getElementById("mMap").value = "";
+    document.getElementById("mTitle").value = "";
+    document.getElementById("mDesc").value = "";
+    document.getElementById("mTransit").value = "";
+    document.getElementById("itemModal").classList.add("open");
+  }
+
+  function openEditModal(idx) {
+    editingItemIdx = idx;
+    const item = itineraryData[activeDayIdx].items[idx];
+    document.getElementById("modalTitle").textContent = "✏️ 編輯行程站點";
+    document.getElementById("mTime").value = item.time || "";
+    document.getElementById("mMap").value = item.map || "";
+    document.getElementById("mTitle").value = item.title || "";
+    document.getElementById("mDesc").value = item.desc || "";
+    document.getElementById("mTransit").value = item.transitToHere || "";
+    document.getElementById("itemModal").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("itemModal").classList.remove("open");
+  }
+
+  function saveModalItem() {
+    const title = document.getElementById("mTitle").value.trim();
+    if (!title) { alert("請輸入目的地或活動名稱！"); return; }
+    const newItem = {
+      time: document.getElementById("mTime").value.trim() || "彈性時間",
+      map: document.getElementById("mMap").value.trim() || title,
+      title,
+      desc: document.getElementById("mDesc").value.trim(),
+      transitToHere: document.getElementById("mTransit").value.trim()
+    };
+    if (editingItemIdx === -1) {
+      itineraryData[activeDayIdx].items.push(newItem);
+    } else {
+      itineraryData[activeDayIdx].items[editingItemIdx] = newItem;
+    }
+    saveItineraryToStorage();
+    closeModal();
+    renderItinerary();
+  }
+
+  function exportItineraryText() {
+    const d = itineraryData[activeDayIdx];
+    const lines = [`【${d.day}｜${d.date} ${d.city}】(${d.stay})`];
+    d.items.forEach((it, idx) => {
+      if (idx > 0 && it.transitToHere) lines.push(`   ⬇ (${it.transitToHere})`);
+      lines.push(`• ${it.time} ${it.title}${it.desc ? '：' + it.desc : ''}`);
+    });
+    navigator.clipboard.writeText(lines.join("\n")).then(() => {
+      alert(`已複製 ${d.day} 最新行程，可直接貼到 LINE 群組！`);
+    });
+  }
+
+  function resetItinerary() {
+    if (!confirm("確定要清除自訂修改，恢復成最初預設的 9 天行程嗎？")) return;
+    itineraryData = JSON.parse(JSON.stringify(defaultItinerary));
+    saveItineraryToStorage();
+    renderItinerary();
+  }
   renderItinerary();
 
- 
-
-  // ================= 3. 搶票清單（LocalStorage 記憶） =================
-
+  // ================= 3. 搶票清單 =================
   const defaultTickets = [
-
     { id: "t1", alarm: "2026/12/24 (四) 00:00 開搶", route: "1/21 (四) 台鐵：台北 ➔ 花蓮", detail: "新自強 3000｜大學生 5～7 折（220～308元）", done: false },
-
     { id: "t2", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 台鐵：花蓮 ➔ 高雄", detail: "新自強 3000｜大學生 7～8 折（494～564元）", done: false },
-
     { id: "t3", alarm: "2026/12/27 (日) 00:00 開搶", route: "1/24 (日) 台鐵：高雄 ➔ 嘉義", detail: "自強號大學生 5 折（123元）或刷悠遊卡區間快", done: false },
-
     { id: "t4", alarm: "2026/12/30 (三) 00:00 開搶", route: "1/28～29 台灣好行：嘉義 ↔ 阿里山", detail: "7322C 來回劃位套票（480元，去09:10/回13:40）", done: false },
-
     { id: "t5", alarm: "2027/01/01 (五) 00:00 開搶", route: "1/29 (五) 高鐵：嘉義 ➔ 台北", detail: "週五傍晚北上｜大學生 75 折（810元）", done: false }
-
   ];
-
   let tickets = JSON.parse(localStorage.getItem("trip2027_tickets")) || defaultTickets;
 
- 
-
   function renderTickets() {
-
     document.getElementById("ticketList").innerHTML = tickets.map((t, idx) => `
-
       <div class="ticket-row">
-
         <div class="ticket-top">
-
           <span class="badge badge-orange">⏰ ${t.alarm}</span>
-
           <button class="status-btn ${t.done ? 'done' : ''}" onclick="toggleTicket(${idx})">
-
             ${t.done ? '✅ 已訂好票' : '⬜ 待搶票'}
-
           </button>
-
         </div>
-
         <div style="font-weight:700; margin-top:6px; font-size:0.95rem;">${t.route}</div>
-
         <div style="font-size:0.83rem; color:var(--muted);">${t.detail}</div>
-
       </div>
-
     `).join("");
-
   }
-
   function toggleTicket(idx) {
-
     tickets[idx].done = !tickets[idx].done;
-
     localStorage.setItem("trip2027_tickets", JSON.stringify(tickets));
-
     renderTickets();
-
   }
-
   renderTickets();
 
- 
-
-  // ================= 4. 同行夥伴記帳與分帳演算法 =================
-
+  // ================= 4. 同行夥伴記帳與分帳 =================
   let members = JSON.parse(localStorage.getItem("trip2027_members")) || ["芷瑜", "夥伴A", "夥伴B", "夥伴C"];
-
   let expenses = JSON.parse(localStorage.getItem("trip2027_expenses")) || [
-
     { id: 1, title: "【範例】阿里山四人房住宿（1晚）", amount: 4800, payer: "芷瑜", stage: "阿里山" },
-
     { id: 2, title: "【範例】祝山觀日小火車單程票（4張）", amount: 600, payer: "夥伴A", stage: "阿里山" }
-
   ];
-
- 
 
   function initExpenseUI() {
-
     document.getElementById("membersInput").value = members.join(", ");
-
     const payerSelect = document.getElementById("expPayer");
-
     payerSelect.innerHTML = members.map(m => `<option value="${m}">先墊付：${m}</option>`).join("");
-
     renderExpenses();
-
   }
-
- 
 
   function updateMembers() {
-
     const raw = document.getElementById("membersInput").value;
-
     const list = raw.split(/[,，、]/).map(s => s.trim()).filter(Boolean);
-
     if (list.length < 2) { alert("請至少輸入 2 位同行夥伴名字！"); return; }
-
     members = list;
-
     localStorage.setItem("trip2027_members", JSON.stringify(members));
-
     initExpenseUI();
-
   }
-
- 
 
   function addExpense() {
-
     const title = document.getElementById("expTitle").value.trim();
-
     const amount = parseFloat(document.getElementById("expAmount").value);
-
     const payer = document.getElementById("expPayer").value;
-
     const stage = document.getElementById("expStage").value;
-
-    if (!title || isNaN(amount) || amount <= 0) {
-
-      alert("請輸入項目名稱與正確金額！");
-
-      return;
-
-    }
-
+    if (!title || isNaN(amount) || amount <= 0) { alert("請輸入項目名稱與正確金額！"); return; }
     expenses.unshift({ id: Date.now(), title, amount, payer, stage });
-
     localStorage.setItem("trip2027_expenses", JSON.stringify(expenses));
-
     document.getElementById("expTitle").value = "";
-
     document.getElementById("expAmount").value = "";
-
     renderExpenses();
-
   }
-
- 
 
   function deleteExpense(id) {
-
     expenses = expenses.filter(e => e.id !== id);
-
     localStorage.setItem("trip2027_expenses", JSON.stringify(expenses));
-
     renderExpenses();
-
   }
-
- 
 
   let latestSettlementText = "";
-
   function renderExpenses() {
-
     const total = expenses.reduce((sum, e) => sum + e.amount, 0);
-
     const perPerson = members.length ? total / members.length : 0;
-
     document.getElementById("totalBadge").textContent = `總計 $${Math.round(total).toLocaleString()}`;
 
- 
-
-    // 明細列表
-
     const listEl = document.getElementById("expenseList");
-
     if (expenses.length === 0) {
-
       listEl.innerHTML = `<div style="color:var(--muted); font-size:0.86rem;">目前還沒有記帳紀錄，快新增第一筆吧！</div>`;
-
     } else {
-
       listEl.innerHTML = expenses.map(e => `
-
         <div class="expense-item">
-
           <div>
-
             <div style="font-weight:700;">${e.title}</div>
-
             <div style="font-size:0.78rem; color:var(--muted);">
-
               <span class="badge badge-blue">${e.stage}</span> ${e.payer} 先墊付
-
             </div>
-
           </div>
-
           <div style="display:flex; align-items:center; gap:6px;">
-
             <strong style="font-size:0.95rem;">$${e.amount.toLocaleString()}</strong>
-
             <button class="del-btn" onclick="deleteExpense(${e.id})" title="刪除">✕</button>
-
           </div>
-
         </div>
-
       `).join("");
-
     }
-
- 
-
-    // 計算每人墊付與差額
 
     const paidMap = {};
-
     members.forEach(m => paidMap[m] = 0);
-
     expenses.forEach(e => {
-
       if (paidMap[e.payer] !== undefined) paidMap[e.payer] += e.amount;
-
       else paidMap[e.payer] = e.amount;
-
     });
-
- 
 
     document.getElementById("settlementSummary").innerHTML = `
-
       目前共同總支出 <strong>$${Math.round(total).toLocaleString()}</strong>，每人平均分攤 <strong>$${Math.round(perPerson).toLocaleString()}</strong><br>
-
       <div style="margin-top:6px; color:var(--muted); font-size:0.82rem;">
-
         ${members.map(m => `${m} 已墊 $${Math.round(paidMap[m] || 0).toLocaleString()}`).join(" ｜ ")}
-
       </div>
-
     `;
 
- 
-
-    // 貪婪演算法計算最少轉帳次數
-
     let debtors = [], creditors = [];
-
     members.forEach(m => {
-
       const diff = (paidMap[m] || 0) - perPerson;
-
       if (diff < -1) debtors.push({ name: m, amount: -diff });
-
       else if (diff > 1) creditors.push({ name: m, amount: diff });
-
     });
-
- 
 
     let transfers = [];
-
     let i = 0, j = 0;
-
     while (i < debtors.length && j < creditors.length) {
-
       const pay = Math.min(debtors[i].amount, creditors[j].amount);
-
       transfers.push(`👉 <b>${debtors[i].name}</b> 轉帳給 <b>${creditors[j].name}</b>：<strong>$${Math.round(pay).toLocaleString()}</strong>`);
-
       debtors[i].amount -= pay;
-
       creditors[j].amount -= pay;
-
       if (debtors[i].amount < 1) i++;
-
       if (creditors[j].amount < 1) j++;
-
     }
-
- 
 
     const transEl = document.getElementById("settlementTransfers");
-
     if (transfers.length === 0) {
-
       transEl.innerHTML = "✅ 目前帳目已完全平衡，無需互相轉帳！";
-
       latestSettlementText = "目前帳目已完全平衡！";
-
     } else {
-
       transEl.innerHTML = `<div style="font-weight:700; margin-bottom:4px;">💸 建議轉帳結清方式：</div>` + transfers.join("<br>");
-
       latestSettlementText = `【2027環半島分帳結算】總支出 $${Math.round(total)}（每人 $${Math.round(perPerson)}）\n` + transfers.map(t => t.replace(/<[^>]+>/g, "")).join("\n");
-
     }
-
   }
-
- 
 
   function copySettlement() {
-
     navigator.clipboard.writeText(latestSettlementText).then(() => {
-
       alert("已複製結算明細，可以直接貼到 LINE 群組囉！");
-
     });
-
   }
-
   initExpenseUI();
 
- 
-
   // ================= 5. 行李打包清單 =================
-
   const packingCategories = [
-
     {
-
       cat: "🪪 隨身必帶與證件（不可寄放！）",
-
       items: [
-
         "實體有效學生證正本（蓋有 115-1 註冊章，高鐵/台鐵/阿里山必驗）",
-
         "身分證、健保卡、提款卡、適量現金（寄物與山上小吃用）",
-
         "悠遊卡 / 一卡通（先儲值 500 元以上）",
-
         "手機、充電器、行動電源（高山低溫耗電快）、耳機",
-
         "個人常備藥品（暈車藥必備！腸胃藥、止痛藥、OK繃）"
-
       ]
-
     },
-
     {
-
       cat: "🏔️ 阿里山看日出過夜包（1/28 背上山）",
-
       items: [
-
         "防風防水外套 / 厚羽絨外套（祝山凌晨 0～5°C 且風大）",
-
         "發熱衣 2 件（上山穿＋隔天清晨看日出穿）",
-
         "毛帽（遮耳朵防頭痛）、防風手套、圍巾或脖圍",
-
         "暖暖包 2～4 片",
-
         "好走的防滑運動鞋 / 健行鞋（隔天走步道下山用）",
-
         "輕便換洗衣物 1 套 ＋ 小保溫瓶（超商與轉運站可裝熱水）"
-
       ]
-
     },
-
     {
-
       cat: "🧳 9天基礎衣物與雜物（大行李放嘉義站）",
-
       items: [
-
         "換洗衣物 4～5 套（洋蔥式穿法，平地白天約 16～22°C）",
-
         "睡衣、貼身衣物、厚襪子（多帶兩雙保暖用）",
-
         "個人盥洗用品、毛巾、牙刷牙膏（環保旅宿不主動提供）",
-
         "護唇膏、乳液（高山乾燥必備）、防曬乳",
-
         "折疊傘或輕便雨衣 ＋ 塑膠袋/夾鏈袋數個"
-
       ]
-
     }
-
   ];
-
- 
 
   let checkedMap = JSON.parse(localStorage.getItem("trip2027_packing")) || {};
 
- 
-
   function renderPacking() {
-
     let totalItems = 0, checkedCount = 0;
-
     const html = packingCategories.map((group, gIdx) => {
-
       const listHtml = group.items.map((item, iIdx) => {
-
         const key = `${gIdx}-${iIdx}`;
-
         totalItems++;
-
         const isChecked = !!checkedMap[key];
-
         if (isChecked) checkedCount++;
-
         return `
-
           <label class="check-item ${isChecked ? 'checked' : ''}">
-
             <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="togglePack('${key}')" />
-
             <span>${item}</span>
-
           </label>
-
         `;
-
       }).join("");
-
       return `<div class="card"><div class="card-title"><span>${group.cat}</span></div>${listHtml}</div>`;
-
     }).join("");
 
- 
-
     document.getElementById("packingContainer").innerHTML = html;
-
     const pct = totalItems ? Math.round((checkedCount / totalItems) * 100) : 0;
-
     document.getElementById("packPercent").textContent = `${checkedCount}/${totalItems} (${pct}%)`;
-
     document.getElementById("packBar").style.width = `${pct}%`;
-
   }
-
- 
 
   function togglePack(key) {
-
     checkedMap[key] = !checkedMap[key];
-
     localStorage.setItem("trip2027_packing", JSON.stringify(checkedMap));
-
     renderPacking();
-
   }
-
   renderPacking();
 
- 
-
-  // ================= 6. 底部導覽切換 =================
-
   function switchTab(tabName, btnEl) {
-
     document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
-
     document.getElementById(`tab-${tabName}`).classList.add("active");
-
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-
     btnEl.classList.add("active");
-
     window.scrollTo({ top: 0, behavior: "smooth" });
-
   }
-
 </script>
-
 </body>
-
 </html>
