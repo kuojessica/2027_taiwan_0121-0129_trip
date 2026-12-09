@@ -520,7 +520,7 @@
       </div>
       <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">
         <strong>① B 線（7322 / 7322C / 7322D）台鐵嘉義站出發（每日 10 班）：</strong><br>
-        從仲青行旅步行 4 分鐘至台鐵嘉義站前站候車亭上車，刷悠遊卡 254 元（無學生半票）。
+        從仲青行旅步行 4 分鐘至台鐵嘉義站前站候車亭上車（可提前 29 天線上／APP 預約指定班次保證上車，無學生半票）。
       </div>
       <table class="tt-table">
         <thead>
@@ -594,7 +594,6 @@
       </div>
     </div>
 
-    <!-- 新增個人花費項目 -->
     <div class="card">
       <div class="card-title"><span>➕ 新增／補充個人交通或住宿花費</span></div>
       <div class="form-grid">
@@ -609,7 +608,6 @@
       <button class="btn-primary" onclick="addPersonalCost()">加入個人花費表</button>
     </div>
 
-    <!-- 交通明細卡片 -->
     <div class="card">
       <div class="card-title">
         <span>🚄 交通花費明細（點擊金額可修改）</span>
@@ -618,7 +616,6 @@
       <div id="pTransList"></div>
     </div>
 
-    <!-- 住宿明細卡片 -->
     <div class="card">
       <div class="card-title">
         <span>🏨 7 晚住宿花費明細（點擊金額可修改）</span>
@@ -770,7 +767,7 @@
   }
   updateCountdown();
 
-  // ================= 2. 可編輯每日行程（1/23 全面改為往南經新左營轉台鐵） =================
+  // ================= 2. 可編輯每日行程 =================
   const defaultItinerary = [
     {
       day: "Day 1", date: "1/21 (四)", city: "台北 ➔ 花蓮", stay: "宿：花蓮",
@@ -825,12 +822,12 @@
     }
   ];
 
-  let itineraryData = JSON.parse(localStorage.getItem("trip2027_itinerary_v5")) || defaultItinerary;
+  let itineraryData = JSON.parse(localStorage.getItem("trip2027_itinerary_v6")) || defaultItinerary;
   let activeDayIdx = 0;
   let editingItemIdx = -1;
 
   function saveItineraryToStorage() {
-    localStorage.setItem("trip2027_itinerary_v5", JSON.stringify(itineraryData));
+    localStorage.setItem("trip2027_itinerary_v6", JSON.stringify(itineraryData));
   }
 
   function renderItinerary() {
@@ -1002,36 +999,36 @@
   }
   renderItinerary();
 
-  // ================= 3. 雙版本搶票鬧鐘（移除人名，1/23 統一往南線） =================
+  // ================= 3. 雙版本搶票鬧鐘（含台灣好行提前 29 天預約規則） =================
   const ticketPlans = {
     nopass: {
       title: "⏰ 搶票鬧鐘（方案一：無 Taiwan PASS）",
       cost: "預估交通費 $1,847～2,272",
-      note: "全部車段皆使用「大學生實體學生證優惠」單獨購票（1/23 走往南經新左營轉台鐵）；台灣好行無學生半票，直接刷悠遊卡（來回 508～537 元）。",
+      note: "雙鐵皆使用「大學生實體學生證優惠」單獨購票（1/23 走往南經新左營轉台鐵）；台灣好行可於乘車日前 29 天（12/29、12/30 00:00）線上預約班次保證上車，或當天直接刷悠遊卡（254/283元）。",
       items: [
         { id: "np1", alarm: "2026/12/24 (四) 00:00 開搶", route: "1/21 (四) 台鐵：台北 ➔ 花蓮", detail: "新自強 3000｜大學生 5～7 折（220～308 元）", done: false },
         { id: "np2", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 台鐵南迴線：花蓮 ➔ 新左營", detail: "新自強 3000｜大學生 7～8 折（494～564 元）", done: false },
         { id: "np3", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 台鐵縱貫線：新左營 ➔ 台鐵嘉義站", detail: "自強號大學生 5 折（115 元）或直接刷悠遊卡搭區間快（130 元）", done: false },
-        { id: "np4", alarm: "1/27～1/28 現場刷悠遊卡（無劃位）", route: "1/27～28 台灣好行：嘉義 ↔ 阿里山", detail: "大學生無半票｜刷悠遊卡去程 254 元（09:10 B線）＋回程 283 元（13:30 A線往高鐵），發車前 20 分排隊", done: false },
+        { id: "np4", alarm: "2026/12/29 & 12/30 00:00 開放預約", route: "1/27～28 台灣好行：嘉義 ↔ 阿里山（指定班次預約）", detail: "乘車日前 29 天於「台灣好行阿里山線購票網」預約 1/27 09:10 去程、1/28 13:30/13:40 回程（無學生半票，或當天刷悠遊卡 254/283 元）", done: false },
         { id: "np5", alarm: "2026/12/31 (四) 00:00 開搶", route: "1/28 (四) 高鐵：嘉義 ➔ 台北", detail: "週四平日北上！最容易搶到大學生 5 折（540 元）或 75 折（810 元）", done: false }
       ]
     },
     withpass: {
       title: "🎫 搶票鬧鐘（方案二：有 Taiwan PASS）",
       cost: "預估交通費 $2,010～2,368",
-      note: "【黃金用法】1/21 先單買大學生票，留到 1/23 才開通「台鐵 3 日周遊券」（1/23～25 免費搭往南火車到嘉義），整張套票 7 天效期剛好覆蓋到 1/28，連阿里山好行來回也免費兌換！",
+      note: "【黃金用法】1/21 先單買大學生票，留到 1/23 才開通「台鐵 3 日周遊券」（1/23～25 免費搭往南火車到嘉義），整張套票 7 天效期剛好覆蓋到 1/28，阿里山好行也能提前在 APP 預約班次並免費兌換！",
       items: [
         { id: "wp0", alarm: "2026/12/31 (四) 23:59 前購買並綁定", route: "事前準備：購入 Taiwan PASS 台鐵版（5 折 1,250 元）", detail: "於 KKday / Klook 購買國人雙省方案，務必在 12/31 前下載 APP 輸入序號開卡（先不要啟用交通票）", done: false },
         { id: "wp1", alarm: "2026/12/24 (四) 00:00 開搶", route: "1/21 (四) 單買台鐵：台北 ➔ 花蓮", detail: "這天不要開通 PASS！直接搶台鐵大學生 5～7 折票（220～308 元）最划算", done: false },
         { id: "wp2", alarm: "1/21～1/23 持 PASS 至台鐵窗口免費劃位", route: "1/23 (六) 啟用 PASS 台鐵 3 日券：花蓮 ➔ 新左營 ➔ 嘉義", detail: "免半夜搶票！憑 PASS 兌換台鐵 3 日券，直接去車站窗口免費劃位新自強 3000 與自強號（原價 935 元 ➔ 0 元）", done: false },
-        { id: "wp3", alarm: "1/27 現場出示 PASS APP QR Code 兌換", route: "1/27～28 兌換 PASS 景區接駁：台灣好行阿里山來回", detail: "仍在 1/23 起算的 7 天效期內！選「台灣好行阿里山線來回票」免費上下山（省下 480～537 元）", done: false },
+        { id: "wp3", alarm: "2026/12/29 & 12/30 00:00 於 APP 預約班次", route: "1/27～28 兌換 PASS 景區接駁：台灣好行阿里山來回", detail: "提前 29 天在 Taiwan PASS APP 內免費預約 1/27 去程與 1/28 回程指定班次（預約不啟動 7 天倒數，省下 480～537 元）", done: false },
         { id: "wp4", alarm: "2026/12/31 (四) 00:00 開搶", route: "1/28 (四) 單買高鐵：嘉義 ➔ 台北", detail: "週四平日北上！搶高鐵大學生 5 折（540 元）或 75 折（810 元）；回台北後還可用 PASS 附贈的北北基 2 日券搭捷運回家", done: false }
       ]
     }
   };
 
   let currentTicketMode = localStorage.getItem("trip2027_ticket_mode") || "nopass";
-  let savedTicketChecks = JSON.parse(localStorage.getItem("trip2027_ticket_checks_v5")) || {};
+  let savedTicketChecks = JSON.parse(localStorage.getItem("trip2027_ticket_checks_v6")) || {};
 
   function switchTicketMode(mode) {
     currentTicketMode = mode;
@@ -1066,14 +1063,13 @@
 
   function toggleTicket(id) {
     savedTicketChecks[id] = !savedTicketChecks[id];
-    localStorage.setItem("trip2027_ticket_checks_v5", JSON.stringify(savedTicketChecks));
+    localStorage.setItem("trip2027_ticket_checks_v6", JSON.stringify(savedTicketChecks));
     renderTickets();
   }
   switchTicketMode(currentTicketMode);
 
   // ================= 4. 個人 8 天花費表（交通＋住宿，可自由編輯） =================
   const defaultPersonalCosts = [
-    // 交通預設（無 PASS 大學生優惠估算）
     { id: "pc_t1", cat: "transport", title: "1/21 台鐵：台北 ➔ 花蓮", amount: 220, note: "新自強 3000 大學生 5 折（7 折為 308 元）" },
     { id: "pc_t2", cat: "transport", title: "1/23 台鐵：花蓮 ➔ 新左營", amount: 494, note: "南迴新自強 3000 大學生 7 折（有 PASS 改為 0 元）" },
     { id: "pc_t3", cat: "transport", title: "1/23 台鐵：新左營 ➔ 嘉義", amount: 115, note: "自強號大學生 5 折（有 PASS 改為 0 元）" },
@@ -1082,7 +1078,6 @@
     { id: "pc_t6", cat: "transport", title: "1/28 高鐵：嘉義 ➔ 台北", amount: 540, note: "週四平日大學生 5 折（75 折為 810 元）" },
     { id: "pc_t7", cat: "transport", title: "花蓮租機車 / 當地公車預估（個人分攤）", amount: 350, note: "依實際租車天數與油資點擊修改" },
 
-    // 7 晚住宿預設（預留可點擊填寫實際每人分攤房費）
     { id: "pc_s1", cat: "stay", title: "1/21（四）第 1 晚：花蓮住宿", amount: 800, note: "點擊右側金額修改實際每人分攤房費" },
     { id: "pc_s2", cat: "stay", title: "1/22（五）第 2 晚：花蓮住宿", amount: 800, note: "點擊右側金額修改實際每人分攤房費" },
     { id: "pc_s3", cat: "stay", title: "1/23（六）第 3 晚：嘉義住宿", amount: 800, note: "點擊右側金額修改實際每人分攤房費" },
@@ -1092,10 +1087,10 @@
     { id: "pc_s7", cat: "stay", title: "1/27（三）第 7 晚：文山賓館（阿里山）", amount: 1200, note: "點擊右側金額修改實際每人分攤房費" }
   ];
 
-  let personalCosts = JSON.parse(localStorage.getItem("trip2027_personal_costs_v1")) || defaultPersonalCosts;
+  let personalCosts = JSON.parse(localStorage.getItem("trip2027_personal_costs_v2")) || defaultPersonalCosts;
 
   function savePersonalCosts() {
-    localStorage.setItem("trip2027_personal_costs_v1", JSON.stringify(personalCosts));
+    localStorage.setItem("trip2027_personal_costs_v2", JSON.stringify(personalCosts));
   }
 
   function renderPersonalCosts() {
@@ -1179,7 +1174,6 @@
   }
 
   function applyPassPreset(usePass) {
-    // 保留現有住宿與自訂項目，自動切換交通套票組合
     const stayItems = personalCosts.filter(c => c.cat === "stay");
     const customTrans = personalCosts.filter(c => c.cat === "transport" && !c.id.startsWith("pc_t"));
     let presetTrans = [];
@@ -1208,8 +1202,8 @@
   renderPersonalCosts();
 
   // ================= 5. 同行夥伴記帳與分帳 =================
-  let members = JSON.parse(localStorage.getItem("trip2027_members_v5")) || ["我", "夥伴A", "夥伴B", "夥伴C"];
-  let expenses = JSON.parse(localStorage.getItem("trip2027_expenses_v5")) || [
+  let members = JSON.parse(localStorage.getItem("trip2027_members_v6")) || ["我", "夥伴A", "夥伴B", "夥伴C"];
+  let expenses = JSON.parse(localStorage.getItem("trip2027_expenses_v6")) || [
     { id: 1, title: "【範例】文山賓館住宿（1/27 阿里山）", amount: 4800, payer: "我", stage: "阿里山" },
     { id: 2, title: "【範例】祝山觀日小火車單程票（4張）", amount: 600, payer: "夥伴A", stage: "阿里山" }
   ];
@@ -1226,7 +1220,7 @@
     const list = raw.split(/[,，、]/).map(s => s.trim()).filter(Boolean);
     if (list.length < 2) { alert("請至少輸入 2 位同行夥伴名字！"); return; }
     members = list;
-    localStorage.setItem("trip2027_members_v5", JSON.stringify(members));
+    localStorage.setItem("trip2027_members_v6", JSON.stringify(members));
     initExpenseUI();
   }
 
@@ -1237,7 +1231,7 @@
     const stage = document.getElementById("expStage").value;
     if (!title || isNaN(amount) || amount <= 0) { alert("請輸入項目名稱與正確金額！"); return; }
     expenses.unshift({ id: Date.now(), title, amount, payer, stage });
-    localStorage.setItem("trip2027_expenses_v5", JSON.stringify(expenses));
+    localStorage.setItem("trip2027_expenses_v6", JSON.stringify(expenses));
     document.getElementById("expTitle").value = "";
     document.getElementById("expAmount").value = "";
     renderExpenses();
@@ -1245,7 +1239,7 @@
 
   function deleteExpense(id) {
     expenses = expenses.filter(e => e.id !== id);
-    localStorage.setItem("trip2027_expenses_v5", JSON.stringify(expenses));
+    localStorage.setItem("trip2027_expenses_v6", JSON.stringify(expenses));
     renderExpenses();
   }
 
@@ -1359,8 +1353,8 @@
     }
   ];
 
-  let packingData = JSON.parse(localStorage.getItem("trip2027_packing_list_v5")) || defaultPackingCategories;
-  let checkedMap = JSON.parse(localStorage.getItem("trip2027_packing_checked_v5")) || {};
+  let packingData = JSON.parse(localStorage.getItem("trip2027_packing_list_v6")) || defaultPackingCategories;
+  let checkedMap = JSON.parse(localStorage.getItem("trip2027_packing_checked_v6")) || {};
 
   function renderPacking() {
     let totalItems = 0, checkedCount = 0;
@@ -1390,7 +1384,7 @@
 
   function togglePack(id) {
     checkedMap[id] = !checkedMap[id];
-    localStorage.setItem("trip2027_packing_checked_v5", JSON.stringify(checkedMap));
+    localStorage.setItem("trip2027_packing_checked_v6", JSON.stringify(checkedMap));
     renderPacking();
   }
 
@@ -1403,7 +1397,7 @@
       text,
       custom: true
     });
-    localStorage.setItem("trip2027_packing_list_v5", JSON.stringify(packingData));
+    localStorage.setItem("trip2027_packing_list_v6", JSON.stringify(packingData));
     document.getElementById("newPackText").value = "";
     renderPacking();
   }
@@ -1411,8 +1405,8 @@
   function deletePackItem(catIdx, itemId) {
     packingData[catIdx].items = packingData[catIdx].items.filter(it => it.id !== itemId);
     delete checkedMap[itemId];
-    localStorage.setItem("trip2027_packing_list_v5", JSON.stringify(packingData));
-    localStorage.setItem("trip2027_packing_checked_v5", JSON.stringify(checkedMap));
+    localStorage.setItem("trip2027_packing_list_v6", JSON.stringify(packingData));
+    localStorage.setItem("trip2027_packing_checked_v6", JSON.stringify(checkedMap));
     renderPacking();
   }
 
