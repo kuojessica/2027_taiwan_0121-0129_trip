@@ -251,6 +251,73 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
+    /* 時刻表表格 */
+    .tt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+    .tt-table th, .tt-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .tt-table th {
+      background: #f5efe6;
+      font-weight: 700;
+    }
+    .tt-highlight {
+      background: #fff8e7;
+      font-weight: 700;
+    }
+
+    /* 個人花費總覽與可編輯列 */
+    .budget-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .budget-box {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+    .budget-box.total {
+      background: var(--accent-soft);
+      border-color: rgba(217, 107, 67, 0.35);
+    }
+    .budget-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .budget-val { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .budget-box.total .budget-val { color: var(--accent); }
+
+    .p-cost-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+    .p-cost-row:last-child { border-bottom: none; }
+    .p-cost-main { flex: 1; }
+    .p-cost-title { font-weight: 700; }
+    .p-cost-sub { font-size: 0.78rem; color: var(--muted); }
+    .p-cost-right { display: flex; align-items: center; gap: 6px; }
+    .p-cost-amount {
+      font-weight: 700;
+      color: var(--ink);
+      background: #f6f1e9;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     /* 表單與彈窗 */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .form-grid .full { grid-column: 1 / -1; }
@@ -371,17 +438,17 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
       z-index: 100;
     }
     .nav-btn {
       background: none; border: none;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 0.74rem; font-weight: 600; color: var(--muted);
-      cursor: pointer; padding: 4px 10px; border-radius: 10px;
+      font-size: 0.71rem; font-weight: 600; color: var(--muted);
+      cursor: pointer; padding: 4px 6px; border-radius: 10px;
     }
     .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
-    .nav-icon { font-size: 1.2rem; }
+    .nav-icon { font-size: 1.15rem; }
   </style>
 </head>
 <body>
@@ -397,7 +464,7 @@
   <!-- 分頁 1：可隨時編輯的每日行程與 Google 路線 -->
   <section id="tab-itinerary" class="tab-section active">
     <div class="sticky-note">
-      <strong>📌 最新 8 日住宿：</strong>1/21～22 花蓮（2晚）➔ 1/23～25 嘉義（含 1/24～26 雲嘉友會）➔ 1/26 <strong>仲青行旅嘉義館</strong> ➔ 1/27 <strong>文山賓館（阿里山）</strong> ➔ 1/28 回台北。
+      <strong>📌 8 日住宿總覽：</strong>1/21～22 花蓮（2晚）➔ 1/23～25 嘉義（含 1/24～26 雲嘉友會）➔ 1/26 <strong>仲青行旅嘉義館</strong> ➔ 1/27 <strong>文山賓館（阿里山）</strong> ➔ 1/28 回台北。
     </div>
 
     <div class="day-pills" id="dayPills"></div>
@@ -409,13 +476,12 @@
     </div>
   </section>
 
-  <!-- 分頁 2：雙版本搶票鬧鐘與車程攻略 -->
+  <!-- 分頁 2：雙版本搶票鬧鐘與完整好行時刻表 -->
   <section id="tab-transport" class="tab-section">
     <div class="sticky-note">
       <strong>🪪 乘車必備提醒：</strong>台鐵、高鐵大學生票與阿里山門票（100元），現場皆須查驗<strong>蓋有 115-1 註冊章的實體學生證正本</strong>！
     </div>
 
-    <!-- 雙方案切換按鈕 -->
     <div class="mode-switch">
       <button class="mode-btn active" id="btnModeNoPass" onclick="switchTicketMode('nopass')">
         👤 方案一：無 Taiwan PASS
@@ -427,8 +493,8 @@
 
     <div class="card">
       <div class="card-title">
-        <span id="ticketCardTitle">⏰ 搶票鬧鐘（沒有 Taiwan PASS）</span>
-        <span class="badge badge-orange" id="ticketEstCost">預估交通費 $2,120～2,292</span>
+        <span id="ticketCardTitle">⏰ 搶票鬧鐘（無 Taiwan PASS）</span>
+        <span class="badge badge-orange" id="ticketEstCost">預估交通費 $1,847～2,272</span>
       </div>
       <div id="ticketModeNote" style="font-size:0.83rem; color:var(--muted); margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--border);"></div>
       <div id="ticketList"></div>
@@ -436,50 +502,140 @@
 
     <div class="card">
       <div class="card-title">
-        <span>🔀 1/23（六）花蓮 ➔ 嘉義 兩種轉乘路線</span>
-        <span class="badge badge-blue">無直達車</span>
+        <span>🚂 1/23（六）花蓮 ➔ 嘉義 往南轉乘車程</span>
+        <span class="badge badge-blue">經新左營轉台鐵</span>
       </div>
-      <p style="font-size:0.86rem; margin:0 0 8px;">
-        <strong>⬇️ 路線 A：往南繞（經新左營轉台鐵｜省錢推薦）</strong><br>
-        • <b>花蓮 ➔ 新左營</b>：台鐵新自強 3000（約 4 hr，大學生 494～564 元）<br>
-        • <b>新左營 ➔ 台鐵嘉義站</b>：台鐵自強／區間快（約 1 hr 15 m，115～130 元）<br>
-        • <b>總計</b>：約 <b>5 小時 40 分</b>｜單買 <b>610 ～ 694 元</b>（有 PASS 則 <b>0 元</b>）
-      </p>
       <p style="font-size:0.86rem; margin:0;">
-        <strong>⬆️ 路線 B：往北繞（經南港／台北轉高鐵｜最快抵達）</strong><br>
-        • <b>花蓮 ➔ 南港／台北</b>：台鐵新自強 3000（約 2 hr 10 m，大學生 220～308 元）<br>
-        • <b>南港／台北 ➔ 高鐵嘉義站</b>：高鐵（約 1 hr 35 m，大學生 810～950 元）<br>
-        • <b>總計</b>：約 <b>4 小時 15 分</b>｜單買 <b>1,030 ～ 1,258 元</b>（高鐵轉免費 BRT 進市區約 25 分）
+        • <b>第一段（花蓮 ➔ 新左營）：</b>台鐵新自強 3000（約 <b>4 小時 00 分</b>，大學生 7～8 折 <b>494～564 元</b>）<br>
+        • <b>站內轉乘：</b>同站換月台（約 20～30 分鐘）<br>
+        • <b>第二段（新左營 ➔ 台鐵嘉義站）：</b>台鐵自強號／區間快（約 <b>1 小時 15 分</b>，大學生 5 折 <b>115 元</b>／區間快 <b>130 元</b>）<br>
+        • <b>全程總計：</b>約 <b>5 小時 40 分</b>｜無 PASS <b>609 ～ 694 元</b>（有 PASS 則 <b>0 元</b>，直達嘉義市區火車站）
       </p>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>🚌 1/27～1/28 台灣好行阿里山線時刻表</span>
-        <span class="badge badge-green">B線 7322C / A線 7329</span>
+        <span>🚌 台灣好行阿里山線【全部上山時刻表】</span>
+        <span class="badge badge-green">車程約 2 小時 30 分</span>
       </div>
-      <p style="font-size:0.86rem; margin:0 0 8px;">
-        <strong>1/27（三）去程上山（台鐵嘉義站發車，距仲青行旅步行 4 分鐘）：</strong><br>
-        • <b>08:40</b>（7322C 台灣好行）➔ 11:10 抵阿里山<br>
-        • <b>09:10</b>（7322C 台灣好行）➔ 11:40 抵阿里山（最推薦）<br>
-        • <b>10:10</b>（7322 一般公車）➔ 12:40 抵阿里山
-      </p>
-      <p style="font-size:0.86rem; margin:0;">
-        <strong>1/28（四）回程下山（阿里山轉運站發車）：</strong><br>
-        • <b>13:40</b>（7322C 往台鐵嘉義站）➔ 16:10 抵達，領行李＋後站搭免費 BRT（25分）接 17:18 或 17:48 高鐵回台北！<br>
-        • <b>13:30</b>（7329 往高鐵嘉義站）➔ 16:10 直達高鐵站，接 16:48 或 17:18 高鐵。
+      <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">
+        <strong>① B 線（7322 / 7322C / 7322D）台鐵嘉義站出發（每日 10 班）：</strong><br>
+        從仲青行旅步行 4 分鐘至台鐵嘉義站前站候車亭上車，刷悠遊卡 254 元（無學生半票）。
+      </div>
+      <table class="tt-table">
+        <thead>
+          <tr><th>班次</th><th>台鐵嘉義站發車</th><th>抵達阿里山轉運站</th><th>路線備註</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>06:10</td><td>08:40</td><td>直達（不經奮起湖）</td></tr>
+          <tr><td>2</td><td>07:10</td><td>09:40</td><td>直達（不經奮起湖）</td></tr>
+          <tr><td>3</td><td>08:10</td><td>10:40</td><td>直達（不經奮起湖）</td></tr>
+          <tr class="tt-highlight"><td>4 ⭐</td><td>08:40</td><td>11:10</td><td>7322C 台灣好行（推薦）</td></tr>
+          <tr class="tt-highlight"><td>5 ⭐</td><td>09:10</td><td>11:40</td><td>7322C 台灣好行（最推薦）</td></tr>
+          <tr><td>6</td><td>09:40</td><td>12:40</td><td>經奮起湖（11:30 抵奮起湖）</td></tr>
+          <tr><td>7</td><td>10:10</td><td>12:40</td><td>直達（不經奮起湖）</td></tr>
+          <tr><td>8</td><td>11:10</td><td>13:40</td><td>直達（不經奮起湖）</td></tr>
+          <tr><td>9</td><td>12:10</td><td>15:10</td><td>經奮起湖（14:00 抵奮起湖）</td></tr>
+          <tr><td>10</td><td>14:10</td><td>16:40</td><td>直達（不經奮起湖）</td></tr>
+        </tbody>
+      </table>
+
+      <div style="font-size:0.82rem; color:var(--muted); margin:12px 0 6px;">
+        <strong>② A 線（7329 / 7329A）高鐵嘉義站出發（每日 5 班）：</strong><br>
+        於高鐵嘉義站 2 號出口 7 號月台上車，刷悠遊卡 283 元。
+      </div>
+      <table class="tt-table">
+        <thead>
+          <tr><th>班次</th><th>高鐵嘉義站發車</th><th>抵達阿里山轉運站</th><th>路線備註</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>08:40</td><td>11:10</td><td>直達（不經奮起湖）</td></tr>
+          <tr><td>2</td><td>09:30</td><td>12:00</td><td>直達（不經奮起湖）</td></tr>
+          <tr><td>3</td><td>10:10</td><td>12:40</td><td>直達（不經奮起湖）</td></tr>
+          <tr><td>4</td><td>11:00</td><td>14:05</td><td>經奮起湖（12:50 抵奮起湖）</td></tr>
+          <tr><td>5</td><td>13:10</td><td>15:40</td><td>直達（不經奮起湖）</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem; color:var(--muted); margin:8px 0 0;">
+        * 1/28（四）回程下山常用班次：<b>13:30</b>（A線往高鐵嘉義站，16:10 抵）或 <b>13:40</b>（B線往台鐵嘉義站，16:10 抵）。
       </p>
     </div>
   </section>
 
-  <!-- 分頁 3：同行夥伴分帳（完全保留原功能） -->
+  <!-- 分頁 3：個人 8 天交通與住宿花費表（可自由編輯） -->
+  <section id="tab-personal" class="tab-section">
+    <div class="card">
+      <div class="card-title">
+        <span>🧮 個人 8 天總預算試算（交通＋住宿）</span>
+        <button class="mini-btn danger" onclick="resetPersonalCosts()">↺ 重設預設值</button>
+      </div>
+
+      <div class="budget-summary-grid">
+        <div class="budget-box">
+          <div class="budget-label">🚄 交通總計</div>
+          <div class="budget-val" id="pTransTotal">$0</div>
+        </div>
+        <div class="budget-box">
+          <div class="budget-label">🏨 住宿總計</div>
+          <div class="budget-val" id="pStayTotal">$0</div>
+        </div>
+        <div class="budget-box total">
+          <div class="budget-label">💰 8天個人總花費</div>
+          <div class="budget-val" id="pGrandTotal">$0</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--muted);">
+        <span>💡 點擊任一項目的金額即可直接修改數字</span>
+        <div style="display:flex; gap:4px;">
+          <button class="mini-btn" onclick="applyPassPreset(false)">套用無PASS交通</button>
+          <button class="mini-btn" onclick="applyPassPreset(true)">套用有PASS交通</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新增個人花費項目 -->
+    <div class="card">
+      <div class="card-title"><span>➕ 新增／補充個人交通或住宿花費</span></div>
+      <div class="form-grid">
+        <select id="pNewCat">
+          <option value="transport">類別：🚄 交通費用</option>
+          <option value="stay">類別：🏨 住宿費用</option>
+        </select>
+        <input type="number" id="pNewAmount" placeholder="個人分攤金額（元）" inputmode="numeric" />
+        <input type="text" id="pNewTitle" class="full" placeholder="項目名稱（例：1/21 花蓮住宿、花蓮租機車分攤）" />
+        <input type="text" id="pNewNote" class="full" placeholder="備註說明（選填，例：已訂房、現場付現）" />
+      </div>
+      <button class="btn-primary" onclick="addPersonalCost()">加入個人花費表</button>
+    </div>
+
+    <!-- 交通明細卡片 -->
+    <div class="card">
+      <div class="card-title">
+        <span>🚄 交通花費明細（點擊金額可修改）</span>
+        <span class="badge badge-blue" id="pTransBadge">$0</span>
+      </div>
+      <div id="pTransList"></div>
+    </div>
+
+    <!-- 住宿明細卡片 -->
+    <div class="card">
+      <div class="card-title">
+        <span>🏨 7 晚住宿花費明細（點擊金額可修改）</span>
+        <span class="badge badge-green" id="pStayBadge">$0</span>
+      </div>
+      <div id="pStayList"></div>
+    </div>
+  </section>
+
+  <!-- 分頁 4：同行夥伴分帳 -->
   <section id="tab-expense" class="tab-section">
     <div class="card">
       <div class="card-title">
         <span>👥 同行夥伴設定（用逗號分隔）</span>
         <button class="btn-secondary" onclick="updateMembers()">更新名單</button>
       </div>
-      <input type="text" id="membersInput" value="芷瑜, 夥伴A, 夥伴B, 夥伴C" />
+      <input type="text" id="membersInput" value="我, 夥伴A, 夥伴B, 夥伴C" />
     </div>
 
     <div class="card">
@@ -516,7 +672,7 @@
     </div>
   </section>
 
-  <!-- 分頁 4：可自由編輯的行李打包清單 -->
+  <!-- 分頁 5：可自由編輯的行李打包清單 -->
   <section id="tab-packing" class="tab-section">
     <div class="card">
       <div class="card-title">
@@ -529,7 +685,6 @@
       </div>
     </div>
 
-    <!-- 新增自訂行李項目 -->
     <div class="card">
       <div class="card-title"><span>➕ 自行新增行李打包項目</span></div>
       <div class="form-grid">
@@ -545,7 +700,6 @@
 
     <div id="packingContainer"></div>
 
-    <!-- 自由編輯備忘筆記區 -->
     <div class="card">
       <div class="card-title">
         <span>📝 個人行李與採買備忘筆記（自動儲存）</span>
@@ -584,6 +738,9 @@
   <button class="nav-btn" onclick="switchTab('transport', this)">
     <span class="nav-icon">🚂</span><span>雙版搶票</span>
   </button>
+  <button class="nav-btn" onclick="switchTab('personal', this)">
+    <span class="nav-icon">🧮</span><span>個人花費</span>
+  </button>
   <button class="nav-btn" onclick="switchTab('expense', this)">
     <span class="nav-icon">💰</span><span>夥伴分帳</span>
   </button>
@@ -613,7 +770,7 @@
   }
   updateCountdown();
 
-  // ================= 2. 可編輯每日行程（已更新 1/21~1/28 8天＋仲青行旅＋文山賓館） =================
+  // ================= 2. 可編輯每日行程（1/23 全面改為往南經新左營轉台鐵） =================
   const defaultItinerary = [
     {
       day: "Day 1", date: "1/21 (四)", city: "台北 ➔ 花蓮", stay: "宿：花蓮",
@@ -632,10 +789,11 @@
       ]
     },
     {
-      day: "Day 3", date: "1/23 (六)", city: "花蓮 ➔ 嘉義", stay: "宿：嘉義",
+      day: "Day 3", date: "1/23 (六)", city: "花蓮 ➔ 嘉義（往南線）", stay: "宿：嘉義",
       items: [
-        { time: "10:30", title: "花蓮退房 & 市區早午餐", desc: "整理行李前往花蓮車站，準備長途移動到嘉義。", map: "花蓮車站", transitToHere: "" },
-        { time: "午後出發", title: "花蓮 ➔ 嘉義（提前一晚入住嘉義）", desc: "往南經新左營轉台鐵（5h40m，有PASS 0元／單買610~694元）；或往北經南港轉高鐵（4h15m）。", map: "嘉義車站", transitToHere: "🚂 轉乘台鐵 5h40m ／ 轉高鐵 4h15m" },
+        { time: "10:30", title: "花蓮退房 & 市區早午餐", desc: "整理行李前往花蓮車站，準備搭南迴線移動到嘉義。", map: "花蓮車站", transitToHere: "" },
+        { time: "午後出發", title: "花蓮 ➔ 新左營（台鐵新自強 3000）", desc: "搭南迴線直達新左營（約 4 小時，無 PASS 大學生 494～564 元／有 PASS 0 元）。", map: "新左營車站", transitToHere: "🚂 台鐵新自強 約 4 小時 00 分" },
+        { time: "轉乘北上", title: "新左營 ➔ 台鐵嘉義站", desc: "站內換月台轉搭台鐵自強號或區間快直達嘉義市區（約 1 小時 15 分，115～130 元／有 PASS 0 元）。", map: "嘉義車站", transitToHere: "🚂 台鐵自強/區間快 約 1 hr 15 m" },
         { time: "晚間", title: "抵達嘉義 & 文化路夜市", desc: "入住嘉義住宿，晚上逛文化路夜市吃火雞肉飯、砂鍋魚頭。", map: "文化路夜市", transitToHere: "🚶 步行／公車 約 15 分鐘" }
       ]
     },
@@ -667,12 +825,12 @@
     }
   ];
 
-  let itineraryData = JSON.parse(localStorage.getItem("trip2027_itinerary_v4")) || defaultItinerary;
+  let itineraryData = JSON.parse(localStorage.getItem("trip2027_itinerary_v5")) || defaultItinerary;
   let activeDayIdx = 0;
   let editingItemIdx = -1;
 
   function saveItineraryToStorage() {
-    localStorage.setItem("trip2027_itinerary_v4", JSON.stringify(itineraryData));
+    localStorage.setItem("trip2027_itinerary_v5", JSON.stringify(itineraryData));
   }
 
   function renderItinerary() {
@@ -844,24 +1002,24 @@
   }
   renderItinerary();
 
-  // ================= 3. 雙版本搶票鬧鐘（無 Taiwan PASS vs. 有 Taiwan PASS） =================
+  // ================= 3. 雙版本搶票鬧鐘（移除人名，1/23 統一往南線） =================
   const ticketPlans = {
     nopass: {
-      title: "⏰ 搶票鬧鐘（方案一：無 Taiwan PASS ）",
-      cost: "全程交通預估 $1,850～2,292",
-      note: "全部車段皆使用「大學生實體學生證優惠」單獨購票；台灣好行無學生半票，建議直接刷悠遊卡（來回 508～537 元）或買線上來回套票（480 元）。",
+      title: "⏰ 搶票鬧鐘（方案一：無 Taiwan PASS）",
+      cost: "預估交通費 $1,847～2,272",
+      note: "全部車段皆使用「大學生實體學生證優惠」單獨購票（1/23 走往南經新左營轉台鐵）；台灣好行無學生半票，直接刷悠遊卡（來回 508～537 元）。",
       items: [
         { id: "np1", alarm: "2026/12/24 (四) 00:00 開搶", route: "1/21 (四) 台鐵：台北 ➔ 花蓮", detail: "新自強 3000｜大學生 5～7 折（220～308 元）", done: false },
-        { id: "np2", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 台鐵：花蓮 ➔ 新左營（往南省錢線）", detail: "新自強 3000｜大學生 7～8 折（494～564 元）；若改走往北轉高鐵則搶花蓮➔南港（220～308 元）", done: false },
-        { id: "np3", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 轉乘段：新左營 ➔ 台鐵嘉義站", detail: "自強號大學生 5 折（115 元）或直接刷悠遊卡搭區間快（130 元）；若走高鐵線則於 12/27 搶高鐵票", done: false },
+        { id: "np2", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 台鐵南迴線：花蓮 ➔ 新左營", detail: "新自強 3000｜大學生 7～8 折（494～564 元）", done: false },
+        { id: "np3", alarm: "2026/12/26 (六) 00:00 開搶", route: "1/23 (六) 台鐵縱貫線：新左營 ➔ 台鐵嘉義站", detail: "自強號大學生 5 折（115 元）或直接刷悠遊卡搭區間快（130 元）", done: false },
         { id: "np4", alarm: "1/27～1/28 現場刷悠遊卡（無劃位）", route: "1/27～28 台灣好行：嘉義 ↔ 阿里山", detail: "大學生無半票｜刷悠遊卡去程 254 元（09:10 B線）＋回程 283 元（13:30 A線往高鐵），發車前 20 分排隊", done: false },
         { id: "np5", alarm: "2026/12/31 (四) 00:00 開搶", route: "1/28 (四) 高鐵：嘉義 ➔ 台北", detail: "週四平日北上！最容易搶到大學生 5 折（540 元）或 75 折（810 元）", done: false }
       ]
     },
     withpass: {
-      title: "🎫 搶票鬧鐘（方案二：有 Taiwan PASS ）",
-      cost: "全程交通預估 $2,010～2,368",
-      note: "【黃金用法】1/21 先單買大學生票，留到 1/23 才開通「台鐵 3 日周遊券」（1/23～25 免費搭火車），整張套票 7 天效期剛好覆蓋到 1/28，連阿里山好行來回也免費兌換！",
+      title: "🎫 搶票鬧鐘（方案二：有 Taiwan PASS）",
+      cost: "預估交通費 $2,010～2,368",
+      note: "【黃金用法】1/21 先單買大學生票，留到 1/23 才開通「台鐵 3 日周遊券」（1/23～25 免費搭往南火車到嘉義），整張套票 7 天效期剛好覆蓋到 1/28，連阿里山好行來回也免費兌換！",
       items: [
         { id: "wp0", alarm: "2026/12/31 (四) 23:59 前購買並綁定", route: "事前準備：購入 Taiwan PASS 台鐵版（5 折 1,250 元）", detail: "於 KKday / Klook 購買國人雙省方案，務必在 12/31 前下載 APP 輸入序號開卡（先不要啟用交通票）", done: false },
         { id: "wp1", alarm: "2026/12/24 (四) 00:00 開搶", route: "1/21 (四) 單買台鐵：台北 ➔ 花蓮", detail: "這天不要開通 PASS！直接搶台鐵大學生 5～7 折票（220～308 元）最划算", done: false },
@@ -873,7 +1031,7 @@
   };
 
   let currentTicketMode = localStorage.getItem("trip2027_ticket_mode") || "nopass";
-  let savedTicketChecks = JSON.parse(localStorage.getItem("trip2027_ticket_checks_v4")) || {};
+  let savedTicketChecks = JSON.parse(localStorage.getItem("trip2027_ticket_checks_v5")) || {};
 
   function switchTicketMode(mode) {
     currentTicketMode = mode;
@@ -908,15 +1066,151 @@
 
   function toggleTicket(id) {
     savedTicketChecks[id] = !savedTicketChecks[id];
-    localStorage.setItem("trip2027_ticket_checks_v4", JSON.stringify(savedTicketChecks));
+    localStorage.setItem("trip2027_ticket_checks_v5", JSON.stringify(savedTicketChecks));
     renderTickets();
   }
   switchTicketMode(currentTicketMode);
 
-  // ================= 4. 同行夥伴記帳與分帳（保留原功能） =================
-  let members = JSON.parse(localStorage.getItem("trip2027_members")) || ["芷瑜", "夥伴A", "夥伴B", "夥伴C"];
-  let expenses = JSON.parse(localStorage.getItem("trip2027_expenses")) || [
-    { id: 1, title: "【範例】文山賓館住宿（1/27 阿里山）", amount: 4800, payer: "芷瑜", stage: "阿里山" },
+  // ================= 4. 個人 8 天花費表（交通＋住宿，可自由編輯） =================
+  const defaultPersonalCosts = [
+    // 交通預設（無 PASS 大學生優惠估算）
+    { id: "pc_t1", cat: "transport", title: "1/21 台鐵：台北 ➔ 花蓮", amount: 220, note: "新自強 3000 大學生 5 折（7 折為 308 元）" },
+    { id: "pc_t2", cat: "transport", title: "1/23 台鐵：花蓮 ➔ 新左營", amount: 494, note: "南迴新自強 3000 大學生 7 折（有 PASS 改為 0 元）" },
+    { id: "pc_t3", cat: "transport", title: "1/23 台鐵：新左營 ➔ 嘉義", amount: 115, note: "自強號大學生 5 折（有 PASS 改為 0 元）" },
+    { id: "pc_t4", cat: "transport", title: "1/27～28 台灣好行：嘉義 ↔ 阿里山來回", amount: 537, note: "去程 B 線 254 + 回程 A 線 283（有 PASS 改為 0 元）" },
+    { id: "pc_t5", cat: "transport", title: "1/28 祝山觀日小火車（單程上山）", amount: 150, note: "阿里山園區內小火車（回程步行下山 0 元）" },
+    { id: "pc_t6", cat: "transport", title: "1/28 高鐵：嘉義 ➔ 台北", amount: 540, note: "週四平日大學生 5 折（75 折為 810 元）" },
+    { id: "pc_t7", cat: "transport", title: "花蓮租機車 / 當地公車預估（個人分攤）", amount: 350, note: "依實際租車天數與油資點擊修改" },
+
+    // 7 晚住宿預設（預留可點擊填寫實際每人分攤房費）
+    { id: "pc_s1", cat: "stay", title: "1/21（四）第 1 晚：花蓮住宿", amount: 800, note: "點擊右側金額修改實際每人分攤房費" },
+    { id: "pc_s2", cat: "stay", title: "1/22（五）第 2 晚：花蓮住宿", amount: 800, note: "點擊右側金額修改實際每人分攤房費" },
+    { id: "pc_s3", cat: "stay", title: "1/23（六）第 3 晚：嘉義住宿", amount: 800, note: "點擊右側金額修改實際每人分攤房費" },
+    { id: "pc_s4", cat: "stay", title: "1/24（日）第 4 晚：嘉義（雲嘉友會）", amount: 0, note: "若含在友會營隊費中可填 0 或實際分攤金額" },
+    { id: "pc_s5", cat: "stay", title: "1/25（一）第 5 晚：嘉義（雲嘉友會）", amount: 0, note: "若含在友會營隊費中可填 0 或實際分攤金額" },
+    { id: "pc_s6", cat: "stay", title: "1/26（二）第 6 晚：仲青行旅嘉義館", amount: 750, note: "點擊右側金額修改實際每人分攤床位/房費" },
+    { id: "pc_s7", cat: "stay", title: "1/27（三）第 7 晚：文山賓館（阿里山）", amount: 1200, note: "點擊右側金額修改實際每人分攤房費" }
+  ];
+
+  let personalCosts = JSON.parse(localStorage.getItem("trip2027_personal_costs_v1")) || defaultPersonalCosts;
+
+  function savePersonalCosts() {
+    localStorage.setItem("trip2027_personal_costs_v1", JSON.stringify(personalCosts));
+  }
+
+  function renderPersonalCosts() {
+    let transSum = 0, staySum = 0;
+    const transItems = personalCosts.filter(c => c.cat === "transport");
+    const stayItems = personalCosts.filter(c => c.cat === "stay");
+
+    transItems.forEach(c => transSum += Number(c.amount) || 0);
+    stayItems.forEach(c => staySum += Number(c.amount) || 0);
+    const grandSum = transSum + staySum;
+
+    document.getElementById("pTransTotal").textContent = `$${transSum.toLocaleString()}`;
+    document.getElementById("pStayTotal").textContent = `$${staySum.toLocaleString()}`;
+    document.getElementById("pGrandTotal").textContent = `$${grandSum.toLocaleString()}`;
+    document.getElementById("pTransBadge").textContent = `小計 $${transSum.toLocaleString()}`;
+    document.getElementById("pStayBadge").textContent = `小計 $${staySum.toLocaleString()}`;
+
+    const buildRows = (list) => list.map(c => `
+      <div class="p-cost-row">
+        <div class="p-cost-main">
+          <div class="p-cost-title">${c.title}</div>
+          <div class="p-cost-sub">${c.note || ""}</div>
+        </div>
+        <div class="p-cost-right">
+          <span class="p-cost-amount" onclick="editPersonalCost('${c.id}')" title="點擊修改金額或名稱">$${Number(c.amount).toLocaleString()} ✎</span>
+          <button class="del-btn" onclick="deletePersonalCost('${c.id}')" title="刪除">✕</button>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("pTransList").innerHTML = buildRows(transItems) || '<div style="color:var(--muted); font-size:0.85rem;">尚無交通項目</div>';
+    document.getElementById("pStayList").innerHTML = buildRows(stayItems) || '<div style="color:var(--muted); font-size:0.85rem;">尚無住宿項目</div>';
+  }
+
+  function editPersonalCost(id) {
+    const item = personalCosts.find(c => c.id === id);
+    if (!item) return;
+    const newAmtStr = prompt(`修改「${item.title}」的個人花費金額（元）：`, item.amount);
+    if (newAmtStr !== null) {
+      const val = parseFloat(newAmtStr);
+      if (!isNaN(val) && val >= 0) {
+        item.amount = Math.round(val);
+        const newNote = prompt("修改備註說明（若不修改請直接按確定）：", item.note || "");
+        if (newNote !== null) item.note = newNote.trim();
+        savePersonalCosts();
+        renderPersonalCosts();
+      } else {
+        alert("請輸入有效的數字金額！");
+      }
+    }
+  }
+
+  function addPersonalCost() {
+    const cat = document.getElementById("pNewCat").value;
+    const title = document.getElementById("pNewTitle").value.trim();
+    const amount = parseFloat(document.getElementById("pNewAmount").value);
+    const note = document.getElementById("pNewNote").value.trim();
+    if (!title || isNaN(amount) || amount < 0) {
+      alert("請輸入項目名稱與正確金額！");
+      return;
+    }
+    personalCosts.push({
+      id: "pc_" + Date.now(),
+      cat,
+      title,
+      amount: Math.round(amount),
+      note
+    });
+    savePersonalCosts();
+    document.getElementById("pNewTitle").value = "";
+    document.getElementById("pNewAmount").value = "";
+    document.getElementById("pNewNote").value = "";
+    renderPersonalCosts();
+  }
+
+  function deletePersonalCost(id) {
+    if (!confirm("確定要刪除這筆個人花費項目嗎？")) return;
+    personalCosts = personalCosts.filter(c => c.id !== id);
+    savePersonalCosts();
+    renderPersonalCosts();
+  }
+
+  function applyPassPreset(usePass) {
+    // 保留現有住宿與自訂項目，自動切換交通套票組合
+    const stayItems = personalCosts.filter(c => c.cat === "stay");
+    const customTrans = personalCosts.filter(c => c.cat === "transport" && !c.id.startsWith("pc_t"));
+    let presetTrans = [];
+    if (usePass) {
+      presetTrans = [
+        { id: "pc_t0", cat: "transport", title: "Taiwan PASS 台鐵版（5折雙省方案）", amount: 1250, note: "包辦 1/23 花蓮➔新左營➔嘉義火車 ＋ 1/27～28 阿里山好行來回" },
+        { id: "pc_t1", cat: "transport", title: "1/21 台鐵：台北 ➔ 花蓮（單買）", amount: 220, note: "新自強 3000 大學生 5 折（7 折為 308 元）" },
+        { id: "pc_t5", cat: "transport", title: "1/28 祝山觀日小火車（單程上山）", amount: 150, note: "阿里山園區內小火車（回程步行下山 0 元）" },
+        { id: "pc_t6", cat: "transport", title: "1/28 高鐵：嘉義 ➔ 台北（單買）", amount: 540, note: "週四平日大學生 5 折（75 折為 810 元）" },
+        { id: "pc_t7", cat: "transport", title: "花蓮租機車 / 當地公車預估（個人分攤）", amount: 350, note: "依實際租車天數與油資點擊修改" }
+      ];
+    } else {
+      presetTrans = defaultPersonalCosts.filter(c => c.cat === "transport");
+    }
+    personalCosts = [...presetTrans, ...customTrans, ...stayItems];
+    savePersonalCosts();
+    renderPersonalCosts();
+  }
+
+  function resetPersonalCosts() {
+    if (!confirm("確定要將個人花費表恢復成預設值嗎？")) return;
+    personalCosts = JSON.parse(JSON.stringify(defaultPersonalCosts));
+    savePersonalCosts();
+    renderPersonalCosts();
+  }
+  renderPersonalCosts();
+
+  // ================= 5. 同行夥伴記帳與分帳 =================
+  let members = JSON.parse(localStorage.getItem("trip2027_members_v5")) || ["我", "夥伴A", "夥伴B", "夥伴C"];
+  let expenses = JSON.parse(localStorage.getItem("trip2027_expenses_v5")) || [
+    { id: 1, title: "【範例】文山賓館住宿（1/27 阿里山）", amount: 4800, payer: "我", stage: "阿里山" },
     { id: 2, title: "【範例】祝山觀日小火車單程票（4張）", amount: 600, payer: "夥伴A", stage: "阿里山" }
   ];
 
@@ -932,7 +1226,7 @@
     const list = raw.split(/[,，、]/).map(s => s.trim()).filter(Boolean);
     if (list.length < 2) { alert("請至少輸入 2 位同行夥伴名字！"); return; }
     members = list;
-    localStorage.setItem("trip2027_members", JSON.stringify(members));
+    localStorage.setItem("trip2027_members_v5", JSON.stringify(members));
     initExpenseUI();
   }
 
@@ -943,7 +1237,7 @@
     const stage = document.getElementById("expStage").value;
     if (!title || isNaN(amount) || amount <= 0) { alert("請輸入項目名稱與正確金額！"); return; }
     expenses.unshift({ id: Date.now(), title, amount, payer, stage });
-    localStorage.setItem("trip2027_expenses", JSON.stringify(expenses));
+    localStorage.setItem("trip2027_expenses_v5", JSON.stringify(expenses));
     document.getElementById("expTitle").value = "";
     document.getElementById("expAmount").value = "";
     renderExpenses();
@@ -951,7 +1245,7 @@
 
   function deleteExpense(id) {
     expenses = expenses.filter(e => e.id !== id);
-    localStorage.setItem("trip2027_expenses", JSON.stringify(expenses));
+    localStorage.setItem("trip2027_expenses_v5", JSON.stringify(expenses));
     renderExpenses();
   }
 
@@ -1030,7 +1324,7 @@
   }
   initExpenseUI();
 
-  // ================= 5. 可自由新增／刪除／筆記的行李打包清單 =================
+  // ================= 6. 可自由新增／刪除／筆記的行李打包清單 =================
   const defaultPackingCategories = [
     {
       cat: "🪪 隨身必帶與證件（不可寄放！）",
@@ -1065,8 +1359,8 @@
     }
   ];
 
-  let packingData = JSON.parse(localStorage.getItem("trip2027_packing_list_v4")) || defaultPackingCategories;
-  let checkedMap = JSON.parse(localStorage.getItem("trip2027_packing_checked_v4")) || {};
+  let packingData = JSON.parse(localStorage.getItem("trip2027_packing_list_v5")) || defaultPackingCategories;
+  let checkedMap = JSON.parse(localStorage.getItem("trip2027_packing_checked_v5")) || {};
 
   function renderPacking() {
     let totalItems = 0, checkedCount = 0;
@@ -1096,7 +1390,7 @@
 
   function togglePack(id) {
     checkedMap[id] = !checkedMap[id];
-    localStorage.setItem("trip2027_packing_checked_v4", JSON.stringify(checkedMap));
+    localStorage.setItem("trip2027_packing_checked_v5", JSON.stringify(checkedMap));
     renderPacking();
   }
 
@@ -1109,7 +1403,7 @@
       text,
       custom: true
     });
-    localStorage.setItem("trip2027_packing_list_v4", JSON.stringify(packingData));
+    localStorage.setItem("trip2027_packing_list_v5", JSON.stringify(packingData));
     document.getElementById("newPackText").value = "";
     renderPacking();
   }
@@ -1117,12 +1411,11 @@
   function deletePackItem(catIdx, itemId) {
     packingData[catIdx].items = packingData[catIdx].items.filter(it => it.id !== itemId);
     delete checkedMap[itemId];
-    localStorage.setItem("trip2027_packing_list_v4", JSON.stringify(packingData));
-    localStorage.setItem("trip2027_packing_checked_v4", JSON.stringify(checkedMap));
+    localStorage.setItem("trip2027_packing_list_v5", JSON.stringify(packingData));
+    localStorage.setItem("trip2027_packing_checked_v5", JSON.stringify(checkedMap));
     renderPacking();
   }
 
-  // 自由備忘筆記自動儲存
   const memoEl = document.getElementById("packingMemo");
   memoEl.value = localStorage.getItem("trip2027_packing_memo") || "";
   function savePackingMemo() {
